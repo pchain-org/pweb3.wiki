@@ -123,39 +123,42 @@
       - [web3.eth.iban.toString](#web3ethibantostring)
     - [web3.chain](#web3chain)
       - [web3.chain.createChildChain](#web3chaincreatechildchain)
-        - [Returns](#returns-30)
-        - [Example](#example-30)
+        - [Returns](#returns-63)
+        - [Example](#example-69)
       - [web3.chain.joinChildChain](#web3chainjoinchildchain)
-        - [Returns](#returns-31)
-        - [Example](#example-31)
+        - [Returns](#returns-64)
+        - [Example](#example-70)
       - [web3.chain.depositInMainChain](#web3chaindepositinmainchain)
-        - [Returns](#returns-32)
-        - [Example](#example-32)
+        - [Returns](#returns-65)
+        - [Example](#example-71)
       - [web3.chain.depositInChildChain](#web3chaindepositinchildchain)
-        - [Returns](#returns-33)
-        - [Example](#example-33)
+        - [Returns](#returns-66)
+        - [Example](#example-72)
       - [web3.chain.withdrawFromChildChain](#web3chainwithdrawfromchildchain)
-        - [Returns](#returns-34)
-        - [Example](#example-34)
+        - [Returns](#returns-67)
+        - [Example](#example-73)
       - [web3.chain.withdrawFromMainChain](#web3chainwithdrawfrommainchain)
-        - [Returns](#returns-35)
-        - [Example](#example-35)
+        - [Returns](#returns-68)
+        - [Example](#example-74)
+      - [web3.chain.signAddress](#web3chainsignaddress)
+        - [Returns](#returns-69)
+        - [Example](#example-75)
     - [web3.tdm](#web3tdm)
       - [web3.tdm.voteNextEpoch](#web3tdmvotenextepoch)
-        - [Returns](#returns-36)
-        - [Example](#example-36)
+        - [Returns](#returns-70)
+        - [Example](#example-76)
       - [web3.tdm.revealVote](#web3tdmrevealvote)
-        - [Returns](#returns-37)
-        - [Example](#example-37)
+        - [Returns](#returns-71)
+        - [Example](#example-77)
       - [web3.tdm.getCurrentEpochNumber](#web3tdmgetcurrentepochnumber)
-        - [Returns](#returns-38)
-        - [Example](#example-38)
+        - [Returns](#returns-72)
+        - [Example](#example-78)
       - [web3.tdm.getEpoch](#web3tdmgetepoch)
-        - [Returns](#returns-39)
-        - [Example](#example-39)
+        - [Returns](#returns-73)
+        - [Example](#example-79)
       - [web3.tdm.getEpochVote](#web3tdmgetepochvote)
-        - [Returns](#returns-40)
-        - [Example](#example-40)
+        - [Returns](#returns-74)
+        - [Example](#example-80)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
  # Web3 JavaScript app API for 1.0.1
@@ -325,6 +328,20 @@ name, key)](#web3dbgetstring)
       * [watch(callback)](#web3shhfilter)
       * [stopWatching(callback)](#web3shhfilter)
       * [get(callback)](#web3shhfilter)
+  * [chain](#web3chain)
+    * [createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gas,gasPrice)](#web3chaincreatechildchain)
+    * [joinChildChain(from,pubkey,chainId,depositAmount,signature,gas,gasPrice)](#web3chainjoinchildchain)
+    * [depositInMainChain(from,chainId,amount,gas,gasPrice)](#web3chaindepositinmainchain)
+    * [depositInChildChain(from,txHash)](#web3chaindepositinchildchain)
+    * [withdrawFromChildChain(from,amount,gas,gasPrice)](#web3chainwithdrawfromchildchain)
+    * [withdrawFromMainChain(from,amount,chainId,txHash)](#web3chainwithdrawfrommainchain)
+    * [signAddress(from,privateKey)](#web3chainsignaddress)
+  * [tdm](#web3tdm)
+    * [voteNextEpoch(from,voteHash)](#web3tdmvotehash)
+    * [revealVote(from,pubkey,amount,salt,signature)](#web3tdmrevealvote)
+    * [getCurrentEpochNumber](#web3tdmgetcurrentepochnumber)
+    * [getEpoch(number)](#web3tdmgetepoch)
+    * [getEpochVote](#web3tdmgetepochvote)
  ### Usage
  #### web3
 The `web3` object provides all methods.
@@ -1884,3 +1901,304 @@ console.log(address); // '00c5496aee77c1ba1f0854206a26dda82a81d6d8'
 var i = new web3.eth.iban('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
 console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 ```
+***
+ #### web3.chain.createChildChain
+     web3.chain.createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gas,gasPrice [, callback])
+ Send an application of Child Chain Creation, save the application into the ChainInfo DB
+ ##### Parameters
+ 1. `from`, address - the address who triggers the action
+2. `chainId`, string - child chain id
+3. `minValidators`, hex string - Minimum Validators of the new Child Chain
+4. `minDepositAmount`, hex string - Minimum Deposit PAI of the new Child Chain
+5. `startBlock`, hex string - Start Block height for launch child chain
+6. `endBlock`, hex string - End Block height for launch child chain
+7. `gas`, hex string - gas limit from the request
+8. `gasPrice`, hex string - gas price from the request
+
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+
+ ##### Example
+ ```js
+ var from = "0xa349d8a4e35f0c922377168daae653b5c9f1d370";
+ var chainId = "pchain-child-1";
+ var minValidators = "0x1";
+ var minDepositAmount = "0x152D02C7E14AF6800000";
+ var gas = "0x32":
+ var gasPrice = "0x7D0";
+ web3.chain.createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gas,gasPrice, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+***
+ #### web3.chain.joinChildChain
+     web3.chain.joinChildChain(from,pubkey,chainId,depositAmount,signature,gas,gasPrice [, callback])
+ Send a request to Join the child chain, save the Join Application into the ChainInfo DB, after the blockchain match the criteria of the child chain, chainMgr will load the Child Chain Data from ChainInfo DB then start it
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address who triggers the action
+2. `pubkey`: hex string, 128 Bytes - the BLS Public Key who triggers the action
+3. `chainId`: string - child chain id
+4. `depositAmount`: hex string - Amount of the Deposit PAI to join the Child Chain
+5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [web3.chain.signAddress](#web3chainsignaddress))
+6. `gas`: hex string - (optional, default: 21000) gas limit from the request
+7. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
+
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+
+ ##### Example
+ ```js
+ var from = "0x5CE010Bf008Ba976Dd80Ed968a2f916190Cf9b4f";
+ var pubkey = "5CCB45F727A7075C9336DF357A3610DD884FD97E64FFB51EED30890B8B3519E36D1C211A7BC1335C09CE654779328F1D01D997C1B2C5F9D196AD67FA5AF7A00273CED363C50D8F12B4EA096AFB859D6311C63C910752D41C0532C2D2654DCA863F7D56B2B9C33E0E7A5A0349F6B4FC20AE15526C5463F11D76FA92AB183ECEBE";
+ var chainId = "pchain-child-1";
+ var depositAmount = "0x152D02C7E14AF6800000";
+ var signature = "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73";
+ var gas = "0x32":
+ var gasPrice = "0x7D0";
+ web3.chain.joinChildChain(from,pubkey,chainId,depositAmount,signature,gas,gasPrice, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+***
+ #### web3.chain.depositInMainChain
+     web3.chain.depositInMainChain(from,chainId,amount,gas,gasPrice [, callback])
+ Send a request to Join the child chain, save the Join Application into the ChainInfo DB, after the blockchain match the criteria of the child chain, chainMgr will load the Child Chain Data from ChainInfo DB then start it
+
+ ##### Parameters
+ 1. `from`, address - the address who triggers the action
+2. `chainId`, string - child chain id
+3. `amount`, hex string - amount of PAI to deposit
+4. `gas`, hex string - gas limit from the request
+5. `gasPrice`, hex string - gas price from the request
+
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var chainId = "pchain-child-1";
+ var amount = "0x152D02C7E14AF6800000";
+ var gas = "0xa410":
+ var gasPrice = "0x2540be400";
+ web3.chain.depositInMainChain(from,chainId,amount,gas,gasPrice, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+***
+ #### web3.chain.depositInChildChain
+     web3.chain.depositInChildChain(from,txHash [, callback])
+ Deposit from the main chain to child chain (step 2). Should be used with chain_depositInMainChain
+
+ ##### Parameters
+ 1. `from`, address - the address who triggers the action
+2. `txHash`, string - Tx Hash of the chain_depositInMainChain rpc
+
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var txHash = "0x31d6fe38869272a821ac7a2b3b00aba9cb486f02cc570895f8f5d2dea8f7b5dc";
+ web3.chain.depositInChildChain(from,txHash, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+***
+ #### web3.chain.withdrawFromChildChain
+     web3.chain.withdrawFromChildChain(from,amount,gas,gasPrice [, callback])
+ Withdraw from child chain to the main chain (step 1). Should be used with chain_withdrawFromMainChain
+
+ ##### Parameters
+ 1. `from`, address - the address who triggers the action
+2. `amount`, hex string - amount of PAI to withdraw
+3. `gas`, hex string - gas limit from the request
+4. `gasPrice`, hex string - gas price from the request
+
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var amount = "0x152D02C7E14AF6800000";
+ var gas = "0xa410":
+ var gasPrice = "0x2540be400";
+ web3.chain.withdrawFromChildChain(from,amount,gas,gasPrice, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+***
+ #### web3.chain.withdrawFromMainChain
+     web3.chain.withdrawFromMainChain(from,amount,chainId,txHash [, callback])
+ Withdraw from child chain to the main chain (step 2). Should be used with chain_withdrawFromChildChain
+
+ ##### Parameters
+ 1. `from`, address - the address who triggers the action
+2. `amount`, hex string - amount of PAI to withdraw
+3. `chainId`, string - child chain id
+4. `txHash`, string - Tx Hash of the chain_withdrawFromChildChain rpc
+
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var amount = "0x152D02C7E14AF6800000";
+ var chainId = "pchain-child-1":
+ var txHash = "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007";
+ web3.chain.withdrawFromMainChain(from,amount,chainId,txHash, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+***
+ #### web3.chain.signAddress
+     web3.chain.signAddress(from,privateKey [, callback])
+ Sign the Address with BLS Private Key, return the BLS Signature to proof you are the owner of the BLS Public Key
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - Address which will be signed
+2. `privateKey`: hex string, 32 Bytes - BLS Private Key
+
+ ##### Returns
+ `DATA`, 64 Bytes - the BLS Signature for the Address
+
+ ##### Example
+ ```js
+ var from = "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109";
+ var privateKey = "0xA1BCB0033FC989D34026EED71AE6C57004CF1FBDC520ABF112B13FF7C03B62C6";
+ web3.chain.signAddress(from,privateKey, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+***
+ #### web3.tdm.voteNextEpoch
+     web3.tdm.voteNextEpoch(from,voteHash [, callback])
+ Send hash of Vote for the next epoch
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address who triggers the action
+2. `voteHash`: hex string, 32 Bytes - hash of the vote. (How to get the vote hash, use Keccak-256 (not the standardized SHA3-256) example: keccak256(from + pubkey + amount + salt) )
+
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+
+ ##### Example
+ ```js
+ var from = "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109";
+ var voteHash = "0xa394508546db4256283598119da9638fdb62655572722c6e2abea5f150512f2d";
+ web3.tdm.voteNextEpoch(from,voteHash, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+
+***
+ #### web3.tdm.revealVote
+     web3.tdm.revealVote(from,pubkey,amount,salt,signature [, callback])
+ Reveal the vote, the content of vote should matched with the hash which provided in tdm_voteNextEpoch
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address who triggers the action
+2. `pubkey`: hex string, 128 Bytes - the BLS Public Key who triggers the action
+3. `amount`: hex string - the amount of vote
+4. `salt`: string - salt string
+5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [chain_signAddress](#chain_signAddress))
+
+ ##### Returns
+ `String` - The 32 Bytes transaction hash as HEX string.
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var pubkey = "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1";
+ var amount = ""0x152D02C7E14AF6800000;
+ var salt = "salt":
+ var signature = "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73";
+ web3.tdm.revealVote(from,voteHash, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+
+***
+ #### web3.tdm.getCurrentEpochNumber
+     web3.tdm.getCurrentEpochNumber( [, callback])
+ Returns the current epoch number
+
+ ##### Parameters
+ none
+
+ ##### Returns
+ `epochNumber`, int - current epoch number
+
+ ##### Example
+ ```js
+ web3.tdm.getCurrentEpochNumber(function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
+
+***
+ #### web3.tdm.getEpoch
+     web3.tdm.getEpoch(number [, callback])
+ Returns the epoch details
+
+ ##### Parameters
+ 1. `number`, int - epoch number
+
+ ##### Returns
+ the epoch details
+
+ ##### Example
+ ```js
+ var number = 1;
+ web3.tdm.getEpoch(number,function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
+
+***
+ #### web3.tdm.getEpochVote
+     web3.tdm.getEpochVote([, callback])
+ Returns the votes details of the next epoch
+
+ ##### Parameters
+ none
+
+ ##### Returns
+ `result`, string - votes detail of the next epoch, such as epoch number, start block, end block, votes
+
+ ##### Example
+ ```js
+ web3.tdm.getEpochVote(function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
+
+
+
+
+
