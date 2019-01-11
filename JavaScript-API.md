@@ -39,6 +39,7 @@
       - [web3.fromDecimal](#web3fromdecimal)
         - [Parameters](#parameters-5)
       - [web3.toWei](#web3towei)
+      - [web3.getVoteHash](#web3getVoteHash)
       - [web3.isAddress](#web3isaddress)
         - [Parameters](#parameters-6)
       - [web3.net.peerCount](#web3netpeercount)
@@ -156,9 +157,12 @@
       - [web3.tdm.getEpoch](#web3tdmgetepoch)
         - [Returns](#returns-73)
         - [Example](#example-79)
-      - [web3.tdm.getEpochVote](#web3tdmgetepochvote)
+      - [web3.tdm.getNextEpochVote](#web3tdmgetnextepochvote)
         - [Returns](#returns-74)
         - [Example](#example-80)
+      - [web3.tdm.getNextEpochValidators](#web3tdmgetnextepochvalidators)
+        - [Returns](#returns-75)
+        - [Example](#example-81)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
  # Web3 JavaScript app API for 1.0.1
@@ -341,7 +345,8 @@ name, key)](#web3dbgetstring)
     * [revealVote(from,pubkey,amount,salt,signature)](#web3tdmrevealvote)
     * [getCurrentEpochNumber](#web3tdmgetcurrentepochnumber)
     * [getEpoch(number)](#web3tdmgetepoch)
-    * [getEpochVote](#web3tdmgetepochvote)
+    * [getNextEpochVote](#web3tdmgetnextepochvote)
+    * [getNextEpochValidators](#web3tdmgetnextepochvalidators)
  ### Usage
  #### web3
 The `web3` object provides all methods.
@@ -2095,7 +2100,7 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 
  ##### Parameters
  1. `from`: address, 20 Bytes - the address who triggers the action
-2. `voteHash`: hex string, 32 Bytes - hash of the vote. (How to get the vote hash, use Keccak-256 (not the standardized SHA3-256) example: keccak256(from + pubkey + amount + salt) )
+2. `voteHash`: hex string, 32 Bytes - hash of the vote. (How to get the vote hash, use Keccak-256 (not the standardized SHA3-256) example: keccak256(from + pubkey + amount + salt) ),see [web3.getVoteHash](#web3getVoteHash)
 
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
@@ -2180,8 +2185,8 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 ```
 
 ***
- #### web3.tdm.getEpochVote
-     web3.tdm.getEpochVote([, callback])
+ #### web3.tdm.getNextEpochVote
+     web3.tdm.getNextEpochVote([, callback])
  Returns the votes details of the next epoch
 
  ##### Parameters
@@ -2192,12 +2197,31 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 
  ##### Example
  ```js
- web3.tdm.getEpochVote(function(err, result) {
+ web3.tdm.getNextEpochVote(function(err, result) {
   if (!err)
     console.log(result); 
 });
 ```
 
+
+***
+ #### web3.tdm.getNextEpochValidators
+     web3.tdm.getNextEpochValidators([, callback])
+ Returns the validators of the next epoch based on the votes
+
+ ##### Parameters
+ none
+
+ ##### Returns
+ `result`, DATA - validators of the next epoch, such as address, public key, voting power
+
+ ##### Example
+ ```js
+ web3.tdm.getNextEpochValidators(function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
 
 
 
