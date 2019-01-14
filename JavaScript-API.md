@@ -163,10 +163,23 @@
       - [web3.tdm.getNextEpochValidators](#web3tdmgetnextepochvalidators)
         - [Returns](#returns-75)
         - [Example](#example-81)
+    - [web3.del](#web3del)
+      - [web3.del.delegate](#web3deldelegate)
+        - [Returns](#returns-76)
+        - [Example](#example-82)
+      - [web3.del.cancelDelegate](#web3delcanceldelegate)
+        - [Returns](#returns-77)
+        - [Example](#example-83)
+      - [web3.del.applyCandidate](#web3delapplycandidate)
+        - [Returns](#returns-78)
+        - [Example](#example-84)
+      - [web3.del.cancelCandidate](#web3delcancelcandidate)
+        - [Returns](#returns-79)
+        - [Example](#example-85)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- # Web3 JavaScript app API for 1.0.1
- **NOTE: These docs are for PWeb3 version 1.0.1.
+ # Web3 JavaScript app API
+ **NOTE: These docs are for PWeb3.
  To make your app work on Pchain, you can use the `web3` object provided by the [PWeb3 library](https://github.com/PchainJS/PchainWeb3). Under the hood it communicates to a local node through [RPC calls](https://github.com/pchain-org/pchain/wiki/JSON-RPC). PWeb3 works with any Pchain node which exposes an RPC layer.
  
  ## Getting Started
@@ -347,6 +360,11 @@ name, key)](#web3dbgetstring)
     * [getEpoch(number)](#web3tdmgetepoch)
     * [getNextEpochVote](#web3tdmgetnextepochvote)
     * [getNextEpochValidators](#web3tdmgetnextepochvalidators)
+  * [del](#web3del)
+    * [delegate(from,candidate,amount,gasPrice)](#web3deldelegate)
+    * [cancelDelegate(from,candidate,amount,gasPrice)](#web3delcanceldelegate)
+    * [applyCandidate(from,securityDeposit,commission,gasPrice)](#web3delapplycandidate)
+    * [cancelCandidate(from,gasPrice)](#web3delcancelcandidate)
  ### Usage
  #### web3
 The `web3` object provides all methods.
@@ -2135,7 +2153,7 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
  ```js
  var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
  var pubkey = "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1";
- var amount = ""0x152D02C7E14AF6800000;
+ var amount = "0x152D02C7E14AF6800000";
  var salt = "salt":
  var signature = "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73";
  web3.tdm.revealVote(from,voteHash, function(err, hash) {
@@ -2222,6 +2240,111 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
     console.log(result); 
 });
 ```
+
+
+***
+ #### web3.del.delegate
+     web3.del.delegate(from,candidate,amount,gasPrice [, callback])
+ Create a new transaction to Delegate your balance to Candidate
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address who triggers the action
+ 2. `candidate`: address, 20 Bytes - the address of candidate
+ 3. `amount`: hex string - Amount of the Delegate PAI
+ 2. `gasPrice`: hex string - (if set to null,system will give default value(1 gwei) ) gas price from the request
+
+ ##### Returns
+ `hash`, hex string - the transaction hash
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var candidate = "0xB3544059698177F14968D29A25AFD0D6D65F4537";
+ var amount = "0x152D02C7E14AF6800000";
+ var gasPrice = null:
+ web3.del.delegate(from,candidate,amount,gasPrice,function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
+
+***
+ #### web3.del.cancelDelegate
+     web3.del.cancelDelegate(from,candidate,amount,gasPrice [, callback])
+ Create a new transaction to Cancel your Delegation from Candidate
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address who triggers the action
+ 2. `candidate`: address, 20 Bytes - the address of candidate
+ 3. `amount`: hex string - Amount of the Delegate PAI
+ 2. `gasPrice`: hex string - (if set to null,system will give default value(1 gwei) ) gas price from the request
+
+ ##### Returns
+ `hash`, hex string - the transaction hash
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var candidate = "0xB3544059698177F14968D29A25AFD0D6D65F4537";
+ var amount = "0x152D02C7E14AF6800000";
+ var gasPrice = null:
+ web3.del.cancelDelegate(from,candidate,amount,gasPrice,function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
+
+
+***
+ #### web3.del.applyCandidate
+     web3.del.applyCandidate(from,securityDeposit,commission,gasPrice [, callback])
+ Create a new transaction to become a Candidate (with specific security deposit and commission fee rate)
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address who triggers the action
+ 2. `securityDeposit`: hex string - Amount of the security deposit PAI (minimum 10,000 PAI)
+ 3. `commission`: integer - the commission fee percentage of each Block Reward be charged to proxied de, when Candidate become a Validator (between 0 - 100)
+ 2. `gasPrice`: hex string - (if set to null,system will give default value(1 gwei) ) gas price from the request
+
+ ##### Returns
+ `hash`, hex string - the transaction hash
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var securityDeposit = "0x152D02C7E14AF6800000";
+ var commission = 10;
+ var gasPrice = null:
+ web3.del.applyCandidate(from,securityDeposit,commission,gasPrice,function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+
+
+***
+ #### web3.del.cancelCandidate
+     web3.del.cancelCandidate(from,gasPrice [, callback])
+ Create a new transaction to become a Candidate (with specific security deposit and commission fee rate)
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address who triggers the action
+ 2. `gasPrice`: hex string - (if set to null,system will give default value(1 gwei) ) gas price from the request
+
+ ##### Returns
+ `hash`, hex string - the transaction hash
+
+ ##### Example
+ ```js
+ var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+ var gasPrice = null:
+ web3.del.cancelCandidate(from,gasPrice,function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+
+
+
+
 
 
 
