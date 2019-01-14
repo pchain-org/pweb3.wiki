@@ -72,6 +72,7 @@
         - [Parameters](#parameters-7)
       - [web3.eth.getBalance](#web3ethgetbalance)
         - [Parameters](#parameters-8)
+      - [web3.eth.getFullBalance](#web3ethgetfullbalance)
       - [web3.eth.getCode](#web3ethgetcode)
         - [Parameters](#parameters-9)
       - [web3.eth.getBlockTransactionCount](#web3ethgetblocktransactioncount)
@@ -288,6 +289,7 @@ var balance = new BigNumber('13124.234435346456466666457455567456');
     * [register(hexString)](#web3ethregister) (Not implemented yet)
     * [unRegister(hexString)](#web3ethunregister) (Not implemented yet)
     * [getBalance(address)](#web3ethgetbalance)
+    * [getFullBalance(from,blockNumber,fullProxied)](#web3ethgetfullbalance)
     * [getStorageAt(address, position)](#web3ethgetstorageat)
     * [getCode(address)](#web3ethgetcode)
     * [getBlock(hash/number)](#web3ethgetblock)
@@ -940,6 +942,44 @@ console.log(balance); // instanceof BigNumber
 console.log(balance.toString(10)); // '1000000000000'
 console.log(balance.toNumber()); // 1000000000000
 ```
+
+ ***
+ #### web3.eth.getFullBalance
+     web3.eth.getBalance(addressHexString [, defaultBlock] [, callback])
+ Get the balance of an address at a given block.
+ ##### Parameters_2
+1. `from` - address, 20 Bytes - address to check for balance.
+2. `blockNumber` - QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending".
+3. `fullProxied` - Boolean - If true it returns the full detail proxied object under this address.
+ ##### Returns_2
+ `balance` - QUANTITY - integer of the current balance in p-wei. delegateBalance: QUANTITY - total delegate balance in p-wei to other address depositBalance: QUANTITY - deposit balance in p-wei for Validator Stake depositProxiedBalance: QUANTITY - total deposit proxied balance in p-wei for Validator Stake pendingRefundBalance: QUANTITY - total pending refund balance in p-wei which will be return to delegate at the end of Current Epoch proxiedBalance: QUANTITY - total proxied balance in p-wei delegate from other address proxied_detail: Object - detail record of each address's proxied data, including proxied balance, deposit proxied balance and pending refund balance.
+
+ ##### Example_2
+ ```js
+var fullBalance = web3.eth.getFullBalance("0x407d73d8a49eeb85d32cf465507dd71d507100c1","latest",true);
+console.log(fullBalance); 
+//{
+        "balance": "0x1000eadf9",
+        "delegateBalance": "0x152d02c7e14af6800000",
+        "depositBalance": "0x0",
+        "depositProxiedBalance": "0x0",
+        "pendingRefundBalance": "0x0",
+        "proxiedBalance": "0x152d02c7e14af680b000",
+        "proxied_detail": {
+            "0x1529fa43d9f7fe958662f7200739cdc3ec2666c7": {
+                "ProxiedBalance": "0xb000",
+                "DepositProxiedBalance": "0x0",
+                "PendingRefundBalance": "0x0"
+            },
+            "0xd833b6738285f4a50cf42cf1a40c4000256589d4": {
+                "ProxiedBalance": "0x152d02c7e14af6800000",
+                "DepositProxiedBalance": "0x0",
+                "PendingRefundBalance": "0x0"
+            }
+        }
+    }
+```
+
  ***
  #### web3.eth.getStorageAt
      web3.eth.getStorageAt(addressHexString, position [, defaultBlock] [, callback])
@@ -2337,9 +2377,5 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 });
 
 ```
-
-
-
-
 
 
