@@ -951,7 +951,7 @@ console.log(balance.toNumber()); // 1000000000000
 1. `from` - address, 20 Bytes - address to check for balance.
 2. `blockNumber` - QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending".
 3. `fullProxied` - Boolean - If true it returns the full detail proxied object under this address.
- ##### Returns_2
+ ##### returns
  `balance` - QUANTITY - integer of the current balance in p-wei. delegateBalance: QUANTITY - total delegate balance in p-wei to other address depositBalance: QUANTITY - deposit balance in p-wei for Validator Stake depositProxiedBalance: QUANTITY - total deposit proxied balance in p-wei for Validator Stake pendingRefundBalance: QUANTITY - total pending refund balance in p-wei which will be return to delegate at the end of Current Epoch proxiedBalance: QUANTITY - total proxied balance in p-wei delegate from other address proxied_detail: Object - detail record of each address's proxied data, including proxied balance, deposit proxied balance and pending refund balance.
 
  ##### example
