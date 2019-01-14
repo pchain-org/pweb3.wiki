@@ -346,11 +346,11 @@ name, key)](#web3dbgetstring)
       * [stopWatching(callback)](#web3shhfilter)
       * [get(callback)](#web3shhfilter)
   * [chain](#web3chain)
-    * [createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gas,gasPrice)](#web3chaincreatechildchain)
-    * [joinChildChain(from,pubkey,chainId,depositAmount,signature,gas,gasPrice)](#web3chainjoinchildchain)
-    * [depositInMainChain(from,chainId,amount,gas,gasPrice)](#web3chaindepositinmainchain)
+    * [createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gasPrice)](#web3chaincreatechildchain)
+    * [joinChildChain(from,pubkey,chainId,depositAmount,signature,gasPrice)](#web3chainjoinchildchain)
+    * [depositInMainChain(from,chainId,amount,gasPrice)](#web3chaindepositinmainchain)
     * [depositInChildChain(from,txHash)](#web3chaindepositinchildchain)
-    * [withdrawFromChildChain(from,amount,gas,gasPrice)](#web3chainwithdrawfromchildchain)
+    * [withdrawFromChildChain(from,amount,gasPrice)](#web3chainwithdrawfromchildchain)
     * [withdrawFromMainChain(from,amount,chainId,txHash)](#web3chainwithdrawfrommainchain)
     * [signAddress(from,privateKey)](#web3chainsignaddress)
   * [tdm](#web3tdm)
@@ -1926,7 +1926,7 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 ```
 ***
  #### web3.chain.createChildChain
-     web3.chain.createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gas,gasPrice [, callback])
+     web3.chain.createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gasPrice [, callback])
  Send an application of Child Chain Creation, save the application into the ChainInfo DB
  ##### Parameters
  1. `from`, address - the address who triggers the action
@@ -1935,8 +1935,7 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 4. `minDepositAmount`, hex string - Minimum Deposit PAI of the new Child Chain
 5. `startBlock`, hex string - Start Block height for launch child chain
 6. `endBlock`, hex string - End Block height for launch child chain
-7. `gas`, hex string - gas limit from the request
-8. `gasPrice`, hex string - gas price from the request
+7. `gasPrice`, hex string - ( if set to null,system will give default value(1 gwei) ) gas price from the request
 
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
@@ -1957,7 +1956,7 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 
 ***
  #### web3.chain.joinChildChain
-     web3.chain.joinChildChain(from,pubkey,chainId,depositAmount,signature,gas,gasPrice [, callback])
+     web3.chain.joinChildChain(from,pubkey,chainId,depositAmount,signature,gasPrice [, callback])
  Send a request to Join the child chain, save the Join Application into the ChainInfo DB, after the blockchain match the criteria of the child chain, chainMgr will load the Child Chain Data from ChainInfo DB then start it
 
  ##### Parameters
@@ -1966,8 +1965,7 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 3. `chainId`: string - child chain id
 4. `depositAmount`: hex string - Amount of the Deposit PAI to join the Child Chain
 5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [web3.chain.signAddress](#web3chainsignaddress))
-6. `gas`: hex string - (optional, default: 21000) gas limit from the request
-7. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
+6. `gasPrice`: hex string - ( if set to null,system will give default value(1 gwei) ) gas price from the request
 
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
@@ -1979,9 +1977,8 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
  var chainId = "pchain-child-1";
  var depositAmount = "0x152D02C7E14AF6800000";
  var signature = "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73";
- var gas = "0x32":
  var gasPrice = "0x7D0";
- web3.chain.joinChildChain(from,pubkey,chainId,depositAmount,signature,gas,gasPrice, function(err, hash) {
+ web3.chain.joinChildChain(from,pubkey,chainId,depositAmount,signature,gasPrice, function(err, hash) {
   if (!err)
     console.log(hash); 
 });
@@ -1989,15 +1986,14 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 
 ***
  #### web3.chain.depositInMainChain
-     web3.chain.depositInMainChain(from,chainId,amount,gas,gasPrice [, callback])
+     web3.chain.depositInMainChain(from,chainId,amount,gasPrice [, callback])
  Send a request to Join the child chain, save the Join Application into the ChainInfo DB, after the blockchain match the criteria of the child chain, chainMgr will load the Child Chain Data from ChainInfo DB then start it
 
  ##### Parameters
  1. `from`, address - the address who triggers the action
 2. `chainId`, string - child chain id
 3. `amount`, hex string - amount of PAI to deposit
-4. `gas`, hex string - gas limit from the request
-5. `gasPrice`, hex string - gas price from the request
+4. `gasPrice`, hex string  - ( if set to null,system will give default value(1 gwei) ) gas price from the request
 
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
@@ -2007,9 +2003,8 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
  var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
  var chainId = "pchain-child-1";
  var amount = "0x152D02C7E14AF6800000";
- var gas = "0xa410":
  var gasPrice = "0x2540be400";
- web3.chain.depositInMainChain(from,chainId,amount,gas,gasPrice, function(err, hash) {
+ web3.chain.depositInMainChain(from,chainId,amount,gasPrice, function(err, hash) {
   if (!err)
     console.log(hash); 
 });
@@ -2039,14 +2034,13 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 
 ***
  #### web3.chain.withdrawFromChildChain
-     web3.chain.withdrawFromChildChain(from,amount,gas,gasPrice [, callback])
+     web3.chain.withdrawFromChildChain(from,amount,gasPrice [, callback])
  Withdraw from child chain to the main chain (step 1). Should be used with chain_withdrawFromMainChain
 
  ##### Parameters
  1. `from`, address - the address who triggers the action
 2. `amount`, hex string - amount of PAI to withdraw
-3. `gas`, hex string - gas limit from the request
-4. `gasPrice`, hex string - gas price from the request
+3. `gasPrice`, hex string - gas price from the request
 
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
@@ -2055,9 +2049,8 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
  ```js
  var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
  var amount = "0x152D02C7E14AF6800000";
- var gas = "0xa410":
  var gasPrice = "0x2540be400";
- web3.chain.withdrawFromChildChain(from,amount,gas,gasPrice, function(err, hash) {
+ web3.chain.withdrawFromChildChain(from,amount,gasPrice, function(err, hash) {
   if (!err)
     console.log(hash); 
 });
