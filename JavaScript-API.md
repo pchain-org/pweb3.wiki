@@ -945,7 +945,7 @@ console.log(balance.toNumber()); // 1000000000000
 
  ***
  #### web3.eth.getFullBalance
-     web3.eth.getBalance(addressHexString [, defaultBlock] [, callback])
+     web3.eth.getFullBalance(from,blockNumber,fullProxied [, callback])
  Get the balance of an address at a given block.
  ##### Parameters_2
 1. `from` - address, 20 Bytes - address to check for balance.
@@ -2377,5 +2377,9 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 });
 
 ```
+
+
+
+
 
 
