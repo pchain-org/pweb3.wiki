@@ -13,7 +13,7 @@
       - [web3.version.network](#web3versionnetwork)
         - [Returns](#returns-2)
         - [Example](#example-2)
-      - [web3.version.ethereum](#web3versionethereum)
+      - [web3.version.pchain](#web3versionpchain)
         - [Returns](#returns-3)
         - [Example](#example-3)
       - [web3.version.whisper](#web3versionwhisper)
@@ -255,7 +255,7 @@ var balance = new BigNumber('13124.234435346456466666457455567456');
      * [api](#web3versionapi)
      * [node/getNode](#web3versionnode)
      * [network/getNetwork](#web3versionnetwork)
-     * [ethereum/getEthereum](#web3versionethereum)
+     * [pchain/getPchain](#web3versionpchain)
      * [whisper/getWhisper](#web3versionwhisper)
   * [isConnected()](#web3isconnected)
   * [setProvider(provider)](#web3setprovider)
@@ -420,15 +420,15 @@ var version = web3.version.network;
 console.log(version); // 54
 ```
  ***
- #### web3.version.ethereum
-     web3.version.ethereum
+ #### web3.version.pchain
+     web3.version.pchain
     // or async
-    web3.version.getEthereum(callback(error, result){ ... })
+    web3.version.pchain(callback(error, result){ ... })
  ##### Returns
- `String` - The ethereum protocol version.
+ `String` - The pchain protocol version.
  ##### Example
  ```js
-var version = web3.version.ethereum;
+var version = web3.version.pchain;
 console.log(version); // 60
 ```
  ***
