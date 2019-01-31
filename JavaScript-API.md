@@ -356,7 +356,7 @@ name, key)](#web3dbgetstring)
     * [withdrawFromMainChain(from,amount,chainId,txHash)](#web3chainwithdrawfrommainchain)
     * [signAddress(from,privateKey)](#web3chainsignaddress)
   * [tdm](#web3tdm)
-    * [voteNextEpoch(from,voteHash)](#web3tdmvotehash)
+    * [voteNextEpoch(from,voteHash)](#web3tdmvotenextepoch)
     * [revealVote(from,pubkey,amount,salt,signature)](#web3tdmrevealvote)
     * [getCurrentEpochNumber](#web3tdmgetcurrentepochnumber)
     * [getEpoch(number)](#web3tdmgetepoch)
@@ -2158,8 +2158,13 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 
  ##### Example
  ```js
- var from = "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109";
- var voteHash = "0xa394508546db4256283598119da9638fdb62655572722c6e2abea5f150512f2d";
+var from = "4CACBCBF218679DCC9574A90A2061BCA4A8D8B6C";
+var pubkey = "7315DF293B07C52EF6C1FC05018A1CA4FB630F6DBD4F1216804FEDDC2F04CD2932A5AB72B6910145ED97A5FFA0CDCB818F928A8921FDAE8033BF4259AC3400552065951D2440C25A6994367E1DC60EE34B34CB85CD95304B24F9A07473163F1F24C79AC5CBEC240B5EAA80907F6B3EDD44FD8341BF6EB8179334105FEDE6E790";
+var amount = "0x1f4";
+var salt = "ABCD";
+var voteHash  = web3.getVoteHash(from,pubkey,amount,salt);
+// "0x78701448b4ee6fc4edc940266bcebc3e21b1b3c208957cb081cfba5a629beb72"
+
  web3.tdm.voteNextEpoch(from,voteHash, function(err, hash) {
   if (!err)
     console.log(hash); 
@@ -2177,7 +2182,7 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 2. `pubkey`: hex string, 128 Bytes - the BLS Public Key who triggers the action
 3. `amount`: hex string - the amount of vote
 4. `salt`: string - salt string
-5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [chain_signAddress](#chain_signAddress))
+5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [chain_signAddress](#web3chainsignaddress))
 
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
