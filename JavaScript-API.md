@@ -518,7 +518,7 @@ console.log(hashOfHash); // "0x85dd39c91a64167ba20732b228251e67caed1462d4bcf036a
      web3.getVoteHash(from, pubKey,amount,salt)
  ##### Parameters
  1. `from`: address, 20 Bytes - the address who triggers the action
-2. `pubkey`: hex string, 128 Bytes - the BLS Public Key who triggers the action
+2. `pubkey`: hex string, 128 Bytes - the BLS Public Key who triggers the action,[How To Get Your Pubkey](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-JSON)
 3. `amount`: hex string - the amount of vote
 4. `salt`: string - salt string
  ##### Returns
@@ -2129,7 +2129,7 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 
  ##### Parameters
  1. `from`: address, 20 Bytes - Address which will be signed
-2. `privateKey`: hex string, 32 Bytes - BLS Private Key
+2. `privateKey`: hex string, 32 Bytes - BLS Private Key,[How To Get Your Privatekey](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-JSON)
 
  ##### Returns
  `DATA`, 64 Bytes - the BLS Signature for the Address
@@ -2138,9 +2138,9 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
  ```js
  var from = "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109";
  var privateKey = "0xA1BCB0033FC989D34026EED71AE6C57004CF1FBDC520ABF112B13FF7C03B62C6";
- web3.chain.signAddress(from,privateKey, function(err, hash) {
+ web3.chain.signAddress(from,privateKey, function(err, Signature) {
   if (!err)
-    console.log(hash); 
+    console.log(Signature); 
 });
 ```
 
