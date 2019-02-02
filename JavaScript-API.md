@@ -45,56 +45,56 @@
       - [web3.net.peerCount](#web3netpeercount)
         - [Returns](#returns-8)
         - [Example](#example-8)
-    - [web3.eth](#web3eth)
+    - [web3.pi](#web3pi)
         - [Example](#example-9)
-      - [web3.eth.defaultAccount](#web3ethdefaultaccount)
-      - [web3.eth.syncing](#web3ethsyncing)
+      - [web3.pi.defaultAccount](#web3pidefaultaccount)
+      - [web3.pi.syncing](#web3pisyncing)
         - [Returns](#returns-9)
-      - [web3.eth.coinbase](#web3ethcoinbase)
+      - [web3.pi.coinbase](#web3picoinbase)
         - [Returns](#returns-10)
         - [Example](#example-10)
-      - [web3.eth.mining](#web3ethmining)
+      - [web3.pi.mining](#web3pimining)
         - [Returns](#returns-11)
         - [Example](#example-11)
-      - [web3.eth.hashrate](#web3ethhashrate)
+      - [web3.pi.hashrate](#web3pihashrate)
         - [Returns](#returns-12)
         - [Example](#example-12)
-      - [web3.eth.gasPrice](#web3ethgasprice)
+      - [web3.pi.gasPrice](#web3pigasprice)
         - [Returns](#returns-13)
         - [Example](#example-13)
-      - [web3.eth.accounts](#web3ethaccounts)
+      - [web3.pi.accounts](#web3piaccounts)
         - [Returns](#returns-14)
         - [Example](#example-14)
-      - [web3.eth.blockNumber](#web3ethblocknumber)
+      - [web3.pi.blockNumber](#web3piblocknumber)
         - [Returns](#returns-15)
         - [Example](#example-15)
-      - [web3.eth.register](#web3ethregister)
+      - [web3.pi.register](#web3piregister)
         - [Parameters](#parameters-7)
-      - [web3.eth.getBalance](#web3ethgetbalance)
+      - [web3.pi.getBalance](#web3pigetbalance)
         - [Parameters](#parameters-8)
-      - [web3.eth.getFullBalance](#web3ethgetfullbalance)
-      - [web3.eth.getCode](#web3ethgetcode)
+      - [web3.pi.getFullBalance](#web3pigetfullbalance)
+      - [web3.pi.getCode](#web3pigetcode)
         - [Parameters](#parameters-9)
-      - [web3.eth.getBlockTransactionCount](#web3ethgetblocktransactioncount)
+      - [web3.pi.getBlockTransactionCount](#web3pigetblocktransactioncount)
         - [Parameters](#parameters-10)
-      - [web3.eth.getTransaction](#web3ethgettransaction)
+      - [web3.pi.getTransaction](#web3pigettransaction)
         - [Parameters](#parameters-11)
-      - [web3.eth.getTransactionCount](#web3ethgettransactioncount)
+      - [web3.pi.getTransactionCount](#web3pigettransactioncount)
         - [Parameters](#parameters-12)
-      - [web3.eth.sendRawTransaction](#web3ethsendrawtransaction)
+      - [web3.pi.sendRawTransaction](#web3pisendrawtransaction)
         - [Parameters](#parameters-13)
-      - [web3.eth.call](#web3ethcall)
+      - [web3.pi.call](#web3picall)
         - [Parameters](#parameters-14)
-      - [web3.eth.filter](#web3ethfilter)
+      - [web3.pi.filter](#web3pifilter)
         - [Parameters](#parameters-15)
         - [Example](#example-16)
       - [Contract Methods](#contract-methods)
         - [Parameters](#parameters-16)
         - [Parameters](#parameters-17)
         - [Parameters](#parameters-18)
-      - [web3.eth.compile.solidity](#web3ethcompilesolidity)
+      - [web3.pi.compile.solidity](#web3picompilesolidity)
         - [Parameters](#parameters-19)
-      - [web3.eth.compile.serpent](#web3ethcompileserpent)
+      - [web3.pi.compile.serpent](#web3picompileserpent)
         - [Parameters](#parameters-20)
       - [web3.db.getString](#web3dbgetstring)
         - [Parameters](#parameters-21)
@@ -112,17 +112,17 @@
         - [Example](#example-18)
       - [web3.shh.filter](#web3shhfilter)
         - [Parameters](#parameters-26)
-      - [web3.eth.iban.fromAddress](#web3ethibanfromaddress)
-      - [web3.eth.iban.fromBban](#web3ethibanfrombban)
-      - [web3.eth.iban.createIndirect](#web3ethibancreateindirect)
-      - [web3.eth.iban.isValid](#web3ethibanisvalid)
-      - [web3.eth.iban.isDirect](#web3ethibanisdirect)
-      - [web3.eth.iban.isIndirect](#web3ethibanisindirect)
-      - [web3.eth.iban.checksum](#web3ethibanchecksum)
-      - [web3.eth.iban.institution](#web3ethibaninstitution)
-      - [web3.eth.iban.client](#web3ethibanclient)
-      - [web3.eth.iban.address](#web3ethibanaddress)
-      - [web3.eth.iban.toString](#web3ethibantostring)
+      - [web3.pi.iban.fromAddress](#web3piibanfromaddress)
+      - [web3.pi.iban.fromBban](#web3piibanfrombban)
+      - [web3.pi.iban.createIndirect](#web3piibancreateindirect)
+      - [web3.pi.iban.isValid](#web3piibanisvalid)
+      - [web3.pi.iban.isDirect](#web3piibanisdirect)
+      - [web3.pi.iban.isIndirect](#web3piibanisindirect)
+      - [web3.pi.iban.checksum](#web3piibanchecksum)
+      - [web3.pi.iban.institution](#web3piibaninstitution)
+      - [web3.pi.iban.client](#web3piibanclient)
+      - [web3.pi.iban.address](#web3piibanaddress)
+      - [web3.pi.iban.toString](#web3piibantostring)
     - [web3.chain](#web3chain)
       - [web3.chain.createChildChain](#web3chaincreatechildchain)
         - [Returns](#returns-63)
@@ -211,7 +211,7 @@ if (typeof web3 !== 'undefined') {
  If you want to make an asynchronous request, you can pass an optional callback as the last parameter to most functions.
 All callbacks are using an [error first callback](http://fredkschott.com/post/2014/03/understanding-error-first-callbacks-in-node-js/) style:
  ```js
-web3.eth.getBlock(48, function(error, result){
+web3.pi.getBlock(48, function(error, result){
     if(!error)
         console.log(JSON.stringify(result));
     else
@@ -223,8 +223,8 @@ web3.eth.getBlock(48, function(error, result){
  **Note** Batch requests are not faster! In fact making many requests at once will in some cases be faster, as requests are processed asynchronously. Batch requests are mainly useful to ensure the serial processing of requests.
  ```js
 var batch = web3.createBatch();
-batch.add(web3.eth.getBalance.request('0x0000000000000000000000000000000000000000', 'latest', callback));
-batch.add(web3.eth.contract(abi).at(address).balance.request(address, callback2));
+batch.add(web3.pi.getBalance.request('0x0000000000000000000000000000000000000000', 'latest', callback));
+batch.add(web3.pi.contract(abi).at(address).balance.request(address, callback2));
 batch.execute();
 ```
  ### A note on big numbers in web3.js
@@ -239,7 +239,7 @@ Look at the following examples:
  web3.js depends on the [BigNumber Library](https://github.com/MikeMcl/bignumber.js/) and adds it automatically.
  ```js
 var balance = new BigNumber('131242344353464564564574574567456');
-// or var balance = web3.eth.getBalance(someAddress);
+// or var balance = web3.pi.getBalance(someAddress);
  balance.plus(21).toString(10); // toString(10) converts it to a number string
 // "131242344353464564564574574567477"
 ```
@@ -275,62 +275,62 @@ var balance = new BigNumber('13124.234435346456466666457455567456');
   * [net](#web3net)
     * [listening/getListening](#web3netlistening)
     * [peerCount/getPeerCount](#web3netpeercount)
-  * [eth](#web3eth)
-    * [defaultAccount](#web3ethdefaultaccount)
-    * [defaultBlock](#web3ethdefaultblock)
-    * [syncing/getSyncing](#web3ethsyncing)
-    * [isSyncing](#web3ethissyncing)
-    * [coinbase/getCoinbase](#web3ethcoinbase)
-    * [hashrate/getHashrate](#web3ethhashrate)
-    * [gasPrice/getGasPrice](#web3ethgasprice)
-    * [accounts/getAccounts](#web3ethaccounts)
-    * [mining/getMining](#web3ethmining)
-    * [blockNumber/getBlockNumber](#web3ethblocknumber)
-    * [register(hexString)](#web3ethregister) (Not implemented yet)
-    * [unRegister(hexString)](#web3ethunregister) (Not implemented yet)
-    * [getBalance(address)](#web3ethgetbalance)
-    * [getFullBalance(from,blockNumber,fullProxied)](#web3ethgetfullbalance)
-    * [getStorageAt(address, position)](#web3ethgetstorageat)
-    * [getCode(address)](#web3ethgetcode)
-    * [getBlock(hash/number)](#web3ethgetblock)
-    * [getBlockTransactionCount(hash/number)](#web3ethgetblocktransactioncount)
-    * [getUncle(hash/number)](#web3ethgetuncle)
-    * [getBlockUncleCount(hash/number)](#web3ethgetblockunclecount)
-    * [getTransaction(hash)](#web3ethgettransaction)
-    * [getTransactionFromBlock(hashOrNumber, indexNumber)](#web3ethgettransactionfromblock)
-    * [getTransactionReceipt(hash)](#web3ethgettransactionreceipt)
-    * [getTransactionCount(address)](#web3ethgettransactioncount)
-    * [sendTransaction(object)](#web3ethsendtransaction)
-    * [sendRawTransaction(object)](#web3ethsendrawtransaction)
-    * [sign(object)](#web3ethsign)
-    * [call(object)](#web3ethcall)
-    * [estimateGas(object)](#web3ethestimategas)
-    * [filter(array (, options) )](#web3ethfilter)
-        - [watch(callback)](#web3ethfilter)
-        - [stopWatching(callback)](#web3ethfilter)
-        - [get()](#web3ethfilter)
-    * [Contract(abiArray)](#web3ethcontract)
+  * [pi](#web3pi)
+    * [defaultAccount](#web3pidefaultaccount)
+    * [defaultBlock](#web3pidefaultblock)
+    * [syncing/getSyncing](#web3pisyncing)
+    * [isSyncing](#web3piissyncing)
+    * [coinbase/getCoinbase](#web3picoinbase)
+    * [hashrate/getHashrate](#web3pihashrate)
+    * [gasPrice/getGasPrice](#web3pigasprice)
+    * [accounts/getAccounts](#web3piaccounts)
+    * [mining/getMining](#web3pimining)
+    * [blockNumber/getBlockNumber](#web3piblocknumber)
+    * [register(hexString)](#web3piregister) (Not implemented yet)
+    * [unRegister(hexString)](#web3piunregister) (Not implemented yet)
+    * [getBalance(address)](#web3pigetbalance)
+    * [getFullBalance(from,blockNumber,fullProxied)](#web3pigetfullbalance)
+    * [getStorageAt(address, position)](#web3pigetstorageat)
+    * [getCode(address)](#web3pigetcode)
+    * [getBlock(hash/number)](#web3pigetblock)
+    * [getBlockTransactionCount(hash/number)](#web3pigetblocktransactioncount)
+    * [getUncle(hash/number)](#web3pigetuncle)
+    * [getBlockUncleCount(hash/number)](#web3pigetblockunclecount)
+    * [getTransaction(hash)](#web3pigettransaction)
+    * [getTransactionFromBlock(hashOrNumber, indexNumber)](#web3pigettransactionfromblock)
+    * [getTransactionReceipt(hash)](#web3pigettransactionreceipt)
+    * [getTransactionCount(address)](#web3pigettransactioncount)
+    * [sendTransaction(object)](#web3pisendtransaction)
+    * [sendRawTransaction(object)](#web3pisendrawtransaction)
+    * [sign(object)](#web3pisign)
+    * [call(object)](#web3picall)
+    * [estimateGas(object)](#web3piestimategas)
+    * [filter(array (, options) )](#web3pifilter)
+        - [watch(callback)](#web3pifilter)
+        - [stopWatching(callback)](#web3pifilter)
+        - [get()](#web3pifilter)
+    * [Contract(abiArray)](#web3picontract)
     * [contract.myMethod()](#contract-methods)
     * [contract.myEvent()](#contract-events)
     * [contract.allEvents()](#contract-allevents)
-    * [getCompilers()](#web3ethgetcompilers)
-    * [compile.lll(string)](#web3ethcompilelll)
-    * [compile.solidity(string)](#web3ethcompilesolidity)
-    * [compile.serpent(string)](#web3ethcompileserpent)
-    * [namereg](#web3ethnamereg)
-    * [sendIBANTransaction](#web3ethsendibantransaction)
-    * [iban](#web3ethiban)
-      * [fromAddress](#web3ethibanfromaddress)
-      * [fromBban](#web3ethibanfrombban)
-      * [createIndirect](#web3ethibancreateindirect)
-      * [isValid](#web3ethibanisvalid)
-      * [isDirect](#web3ethibanisdirect)
-      * [isIndirect](#web3ethibanisindirect)
-      * [checksum](#web3ethibanchecksum)
-      * [institution](#web3ethibaninstitution)
-      * [client](#web3ethibanclient)
-      * [address](#web3ethibanaddress)
-      * [toString](#web3ethibantostring)
+    * [getCompilers()](#web3pigetcompilers)
+    * [compile.lll(string)](#web3picompilelll)
+    * [compile.solidity(string)](#web3picompilesolidity)
+    * [compile.serpent(string)](#web3picompileserpent)
+    * [namereg](#web3pinamereg)
+    * [sendIBANTransaction](#web3pisendibantransaction)
+    * [iban](#web3piiban)
+      * [fromAddress](#web3piibanfromaddress)
+      * [fromBban](#web3piibanfrombban)
+      * [createIndirect](#web3piibancreateindirect)
+      * [isValid](#web3piibanisvalid)
+      * [isDirect](#web3piibanisdirect)
+      * [isIndirect](#web3piibanisindirect)
+      * [checksum](#web3piibanchecksum)
+      * [institution](#web3piibaninstitution)
+      * [client](#web3piibanclient)
+      * [address](#web3piibanaddress)
+      * [toString](#web3piibantostring)
   * [db](#web3db)
     * [putString(name, key, value)](#web3dbputstring)
     * [getString(-       var rXArray = stringToNumberArray(form.rX.value);
@@ -389,7 +389,7 @@ var web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545", 0, 
 web3.version.api
 ```
  ##### Returns
- `String` - The ethereum js api version.
+ `String` - The pchain js api version.
  ##### Example
  ```js
 var version = web3.version.api;
@@ -491,7 +491,7 @@ if(!web3.currentProvider)
      web3.reset(keepIsSyncing)
  Should be called to reset state of web3. Resets everything except manager. Uninstalls all filters. Stops polling.
  ##### Parameters
- 1. `Boolean` - If `true` it will uninstall all filters, but will keep the [web3.eth.isSyncing()](#web3ethissyncing) polls
+ 1. `Boolean` - If `true` it will uninstall all filters, but will keep the [web3.pi.isSyncing()](#web3piissyncing) polls
  ##### Returns
  `undefined`
  ##### Example
@@ -559,7 +559,7 @@ console.log(str); // '0x7b2274657374223a2274657374227d'
  ##### Example
  ```js
 var str = web3.toAscii("0x657468657265756d000000000000000000000000000000000000000000000000");
-console.log(str); // "ethereum"
+console.log(str); // "pchain"
 ```
  ***
  #### web3.fromAscii
@@ -571,7 +571,7 @@ console.log(str); // "ethereum"
  `String` - The converted HEX string.
  ##### Example
  ```js
-var str = web3.fromAscii('ethereum');
+var str = web3.fromAscii('pchain');
 console.log(str); // "0x657468657265756d"
 ```
  ***
@@ -603,23 +603,23 @@ console.log(value); // "0x15"
  ***
  #### web3.fromWei
      web3.fromWei(number, unit)
- Converts a number of wei into the following ethereum units:
+ Converts a number of wei into the following pchain units:
  - `Gwei`
 - `Kwei`
-- `Mwei`/`babbage`/`ether`/`femtoether`
-- `ether`
-- `finney`/`gether`/grand/`gwei`
-- `kether`/`kwei`/`lovelace`/`mether`/`micro`
+- `Mwei`/`babbage`/`pi`/`femtoether`
+- `pi`
+- `finney`/`gpi`/grand/`gwei`
+- `kpi`/`kwei`/`lovelace`/`mether`/`micro`
 - `microether`/`milli`/`milliether`
 - `mwei`/`nano`/`nanoether`
 - `noether`
 - `picoether`/`shannon`
 - `szabo`
-- `tether`
+- `tpi`
 - `wei`
  ##### Parameters
  1. `Number|String|BigNumber` - A number or BigNumber instance.
-2. `String` - One of the above ether units.
+2. `String` - One of the above pi units.
  ##### Returns
  `String|BigNumber` - Either a number string, or a BigNumber instance, depending on the given `number` parameter.
  ##### Example
@@ -630,25 +630,25 @@ console.log(value); // "0.021"
  ***
  #### web3.toWei
      web3.toWei(number, unit)
- Converts an ethereum unit into wei. Possible units are:
+ Converts an pchain unit into wei. Possible units are:
  - `kwei`/`ada`
 - `mwei`/`babbage`
 - `gwei`/`shannon`
 - `szabo`
 - `finney`
-- `ether`
-- `kether`/`grand`/`einstein`
-- `mether`
-- `gether`
-- `tether`
+- `pi`
+- `kpi`/`grand`/`einstein`
+- `mpi`
+- `gpi`
+- `tpi`
  ##### Parameters
  1. `Number|String|BigNumber` - A number or BigNumber instance.
-2. `String` - One of the above ether units.
+2. `String` - One of the above pi units.
  ##### Returns
  `String|BigNumber` - Either a number string, or a BigNumber instance, depending on the given `number` parameter.
  ##### Example
  ```js
-var value = web3.toWei('1', 'ether');
+var value = web3.toWei('1', 'pi');
 console.log(value); // "1000000000000000000"
 ```
  ***
@@ -708,18 +708,18 @@ var peerCount = web3.net.peerCount;
 console.log(peerCount); // 4
 ```
  ***
- ### web3.eth
- Contains the ethereum blockchain related methods.
+ ### web3.pi
+ Contains the pchain blockchain related methods.
  ##### Example
  ```js
-var eth = web3.eth;
+var eth = web3.pi;
 ```
  ***
- #### web3.eth.defaultAccount
-     web3.eth.defaultAccount
+ #### web3.pi.defaultAccount
+     web3.pi.defaultAccount
  This default address is used for the following methods (optionally you can overwrite it by specifying the `from` property):
- - [web3.eth.sendTransaction()](#web3ethsendtransaction)
-- [web3.eth.call()](#web3ethcall)
+ - [web3.pi.sendTransaction()](#web3pisendtransaction)
+- [web3.pi.call()](#web3picall)
  ##### Values
  `String`, 20 Bytes - Any address you own, or where you have the private key for.
  *Default is* `undefined`.
@@ -727,20 +727,20 @@ var eth = web3.eth;
  `String`, 20 Bytes - The currently set default address.
  ##### Example
  ```js
-var defaultAccount = web3.eth.defaultAccount;
+var defaultAccount = web3.pi.defaultAccount;
 console.log(defaultAccount); // ''
  // set the default account
-web3.eth.defaultAccount = '0x8888f1f195afa192cfee860698584c030f4c9db1';
+web3.pi.defaultAccount = '0x8888f1f195afa192cfee860698584c030f4c9db1';
 ```
  ***
- #### web3.eth.defaultBlock
-     web3.eth.defaultBlock
+ #### web3.pi.defaultBlock
+     web3.pi.defaultBlock
  This default block is used for the following methods (optionally you can override it by passing the defaultBlock parameter):
- - [web3.eth.getBalance()](#web3ethgetbalance)
-- [web3.eth.getCode()](#web3ethgetcode)
-- [web3.eth.getTransactionCount()](#web3ethgettransactioncount)
-- [web3.eth.getStorageAt()](#web3ethgetstorageat)
-- [web3.eth.call()](#web3ethcall)
+ - [web3.pi.getBalance()](#web3pigetbalance)
+- [web3.pi.getCode()](#web3pigetcode)
+- [web3.pi.getTransactionCount()](#web3pigettransactioncount)
+- [web3.pi.getStorageAt()](#web3pigetstorageat)
+- [web3.pi.call()](#web3picall)
 - [contract.myMethod.call()](#contract-methods)
 - [contract.myMethod.estimateGas()](#contract-methods)
  ##### Values
@@ -754,16 +754,16 @@ web3.eth.defaultAccount = '0x8888f1f195afa192cfee860698584c030f4c9db1';
  `Number|String` - The default block number to use when querying a state.
  ##### Example
  ```js
-var defaultBlock = web3.eth.defaultBlock;
+var defaultBlock = web3.pi.defaultBlock;
 console.log(defaultBlock); // 'latest'
  // set the default block
-web3.eth.defaultBlock = 231;
+web3.pi.defaultBlock = 231;
 ```
  ***
- #### web3.eth.syncing
-     web3.eth.syncing
+ #### web3.pi.syncing
+     web3.pi.syncing
     // or async
-    web3.eth.getSyncing(callback(error, result){ ... })
+    web3.pi.getSyncing(callback(error, result){ ... })
  This property is read only and returns the either a sync object, when the node is syncing or `false`.
  ##### Returns
  `Object|Boolean` - A sync object as follows, when the node is currently syncing or `false`:
@@ -772,7 +772,7 @@ web3.eth.defaultBlock = 231;
    - `highestBlock`: `Number` - The estimated block number to sync to.
  ##### Example
  ```js
-var sync = web3.eth.syncing;
+var sync = web3.pi.syncing;
 console.log(sync);
 /*
 {
@@ -783,8 +783,8 @@ console.log(sync);
 */
 ```
  ***
- #### web3.eth.isSyncing
-     web3.eth.isSyncing(callback);
+ #### web3.pi.isSyncing
+     web3.pi.isSyncing(callback);
  This convenience function calls the `callback` everytime a sync starts, updates and stops.
  ##### Returns
  `Object` - a isSyncing object with the following methods:
@@ -798,11 +798,11 @@ console.log(sync);
    - `highestBlock`: `Number` - The estimated block number to sync to.
  ##### Example
  ```js
-web3.eth.isSyncing(function(error, sync){
+web3.pi.isSyncing(function(error, sync){
     if(!error) {
         // stop all app activity
         if(sync === true) {
-           // we use `true`, so it stops all filters, but not the web3.eth.syncing polling
+           // we use `true`, so it stops all filters, but not the web3.pi.syncing polling
            web3.reset(true);
         
         // show sync info
@@ -817,49 +817,49 @@ web3.eth.isSyncing(function(error, sync){
 });
 ```
  ***
- #### web3.eth.coinbase
-     web3.eth.coinbase
+ #### web3.pi.coinbase
+     web3.pi.coinbase
     // or async
-    web3.eth.getCoinbase(callback(error, result){ ... })
+    web3.pi.getCoinbase(callback(error, result){ ... })
  This property is read only and returns the coinbase address where the mining rewards go to.
  ##### Returns
  `String` - The coinbase address of the client.
  ##### Example
  ```js
-var coinbase = web3.eth.coinbase;
+var coinbase = web3.pi.coinbase;
 console.log(coinbase); // "0x407d73d8a49eeb85d32cf465507dd71d507100c1"
 ```
  ***
- #### web3.eth.mining
-     web3.eth.mining
+ #### web3.pi.mining
+     web3.pi.mining
     // or async
-    web3.eth.getMining(callback(error, result){ ... })
+    web3.pi.getMining(callback(error, result){ ... })
  This property is read only and says whether the node is mining or not.
  ##### Returns
  `Boolean` - `true` if the client is mining, otherwise `false`.
  ##### Example
  ```js
-var mining = web3.eth.mining;
+var mining = web3.pi.mining;
 console.log(mining); // true or false
 ```
  ***
- #### web3.eth.hashrate
-     web3.eth.hashrate
+ #### web3.pi.hashrate
+     web3.pi.hashrate
     // or async
-    web3.eth.getHashrate(callback(error, result){ ... })
+    web3.pi.getHashrate(callback(error, result){ ... })
  This property is read only and returns the number of hashes per second that the node is mining with.
  ##### Returns
  `Number` - number of hashes per second.
  ##### Example
  ```js
-var hashrate = web3.eth.hashrate;
+var hashrate = web3.pi.hashrate;
 console.log(hashrate); // 493736
 ```
  ***
- #### web3.eth.gasPrice
-     web3.eth.gasPrice
+ #### web3.pi.gasPrice
+     web3.pi.gasPrice
     // or async
-    web3.eth.getGasPrice(callback(error, result){ ... })
+    web3.pi.getGasPrice(callback(error, result){ ... })
  This property is read only and returns the current gas price.
 The gas price is determined by the x latest blocks median gas price.
  ##### Returns
@@ -867,40 +867,40 @@ The gas price is determined by the x latest blocks median gas price.
  See the [note on BigNumber](#a-note-on-big-numbers-in-web3js).
  ##### Example
  ```js
-var gasPrice = web3.eth.gasPrice;
+var gasPrice = web3.pi.gasPrice;
 console.log(gasPrice.toString(10)); // "10000000000000"
 ```
  ***
- #### web3.eth.accounts
-     web3.eth.accounts
+ #### web3.pi.accounts
+     web3.pi.accounts
     // or async
-    web3.eth.getAccounts(callback(error, result){ ... })
+    web3.pi.getAccounts(callback(error, result){ ... })
  This property is read only and returns a list of accounts the node controls.
  ##### Returns
  `Array` - An array of addresses controlled by client.
  ##### Example
  ```js
-var accounts = web3.eth.accounts;
+var accounts = web3.pi.accounts;
 console.log(accounts); // ["0x407d73d8a49eeb85d32cf465507dd71d507100c1"] 
 ```
  ***
- #### web3.eth.blockNumber
-     web3.eth.blockNumber
+ #### web3.pi.blockNumber
+     web3.pi.blockNumber
     // or async
-    web3.eth.getBlockNumber(callback(error, result){ ... })
+    web3.pi.getBlockNumber(callback(error, result){ ... })
  This property is read only and returns the current block number.
  ##### Returns
  `Number` - The number of the most recent block.
  ##### Example
  ```js
-var number = web3.eth.blockNumber;
+var number = web3.pi.blockNumber;
 console.log(number); // 2744
 ```
  ***
- #### web3.eth.register
-     web3.eth.register(addressHexString [, callback])
+ #### web3.pi.register
+     web3.pi.register(addressHexString [, callback])
  (Not Implemented yet)
-Registers the given address to be included in `web3.eth.accounts`. This allows non-private-key owned accounts to be associated as an owned account (e.g., contract wallets).
+Registers the given address to be included in `web3.pi.accounts`. This allows non-private-key owned accounts to be associated as an owned account (e.g., contract wallets).
  ##### Parameters
  1. `String` - The address to register
 2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
@@ -908,11 +908,11 @@ Registers the given address to be included in `web3.eth.accounts`. This allows n
  ?
  ##### Example
  ```js
-web3.eth.register("0x407d73d8a49eeb85d32cf465507dd71d507100ca")
+web3.pi.register("0x407d73d8a49eeb85d32cf465507dd71d507100ca")
 ```
  ***
- #### web3.eth.unRegister
-      web3.eth.unRegister(addressHexString [, callback])
+ #### web3.pi.unRegister
+      web3.pi.unRegister(addressHexString [, callback])
  (Not Implemented yet)
 Unregisters a given address.
  ##### Parameters
@@ -922,30 +922,30 @@ Unregisters a given address.
  ?
  ##### Example
  ```js
-web3.eth.unregister("0x407d73d8a49eeb85d32cf465507dd71d507100ca")
+web3.pi.unregister("0x407d73d8a49eeb85d32cf465507dd71d507100ca")
 ```
  ***
- #### web3.eth.getBalance
-     web3.eth.getBalance(addressHexString [, defaultBlock] [, callback])
+ #### web3.pi.getBalance
+     web3.pi.getBalance(addressHexString [, defaultBlock] [, callback])
  Get the balance of an address at a given block.
  ##### Parameters
  1. `String` - The address to get the balance of.
-2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.eth.defaultBlock](#web3ethdefaultblock).
+2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.pi.defaultBlock](#web3pidefaultblock).
 3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - A BigNumber instance of the current balance for the given address in wei.
  See the [note on BigNumber](#a-note-on-big-numbers-in-web3js).
  ##### Example
  ```js
-var balance = web3.eth.getBalance("0x407d73d8a49eeb85d32cf465507dd71d507100c1");
+var balance = web3.pi.getBalance("0x407d73d8a49eeb85d32cf465507dd71d507100c1");
 console.log(balance); // instanceof BigNumber
 console.log(balance.toString(10)); // '1000000000000'
 console.log(balance.toNumber()); // 1000000000000
 ```
 
  ***
- #### web3.eth.getFullBalance
-     web3.eth.getFullBalance(from,blockNumber,fullProxied [, callback])
+ #### web3.pi.getFullBalance
+     web3.pi.getFullBalance(from,blockNumber,fullProxied [, callback])
  Get the balance of an address at a given block.
  ##### parameters
 1. `from` - address, 20 Bytes - address to check for balance.
@@ -956,7 +956,7 @@ console.log(balance.toNumber()); // 1000000000000
 
  ##### example
  ```js
-var fullBalance = web3.eth.getFullBalance("0x407d73d8a49eeb85d32cf465507dd71d507100c1","latest",true);
+var fullBalance = web3.pi.getFullBalance("0x407d73d8a49eeb85d32cf465507dd71d507100c1","latest",true);
 console.log(fullBalance); 
 //{
         "balance": "0x1000eadf9",
@@ -981,42 +981,42 @@ console.log(fullBalance);
 ```
 
  ***
- #### web3.eth.getStorageAt
-     web3.eth.getStorageAt(addressHexString, position [, defaultBlock] [, callback])
+ #### web3.pi.getStorageAt
+     web3.pi.getStorageAt(addressHexString, position [, defaultBlock] [, callback])
  Get the storage at a specific position of an address.
  ##### Parameters
  1. `String` - The address to get the storage from.
 2. `Number` - The index position of the storage.
-3. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.eth.defaultBlock](#web3ethdefaultblock).
+3. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.pi.defaultBlock](#web3pidefaultblock).
 4. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - The value in storage at the given position.
  ##### Example
  ```js
-var state = web3.eth.getStorageAt("0x407d73d8a49eeb85d32cf465507dd71d507100c1", 0);
+var state = web3.pi.getStorageAt("0x407d73d8a49eeb85d32cf465507dd71d507100c1", 0);
 console.log(state); // "0x03"
 ```
  ***
- #### web3.eth.getCode
-     web3.eth.getCode(addressHexString [, defaultBlock] [, callback])
+ #### web3.pi.getCode
+     web3.pi.getCode(addressHexString [, defaultBlock] [, callback])
  Get the code at a specific address.
  ##### Parameters
  1. `String` - The address to get the code from.
-2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.eth.defaultBlock](#web3ethdefaultblock).
+2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.pi.defaultBlock](#web3pidefaultblock).
 3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - The data at given address `addressHexString`.
  ##### Example
  ```js
-var code = web3.eth.getCode("0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8");
+var code = web3.pi.getCode("0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8");
 console.log(code); // "0x600160008035811a818181146012578301005b601b6001356025565b8060005260206000f25b600060078202905091905056"
 ```
  ***
- #### web3.eth.getBlock
-      web3.eth.getBlock(blockHashOrBlockNumber [, returnTransactionObjects] [, callback])
+ #### web3.pi.getBlock
+      web3.pi.getBlock(blockHashOrBlockNumber [, returnTransactionObjects] [, callback])
  Returns a block matching the block number or block hash.
  ##### Parameters
- 1. `String|Number` - The block number or hash. Or the string `"earliest"`, `"latest"` or `"pending"` as in the [default block parameter](#web3ethdefaultblock).
+ 1. `String|Number` - The block number or hash. Or the string `"earliest"`, `"latest"` or `"pending"` as in the [default block parameter](#web3pidefaultblock).
 2. `Boolean` - (optional, default `false`) If `true`, the returned block will contain all transactions as objects, if `false` it will only contains the transaction hashes.
 3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
@@ -1041,7 +1041,7 @@ console.log(code); // "0x600160008035811a818181146012578301005b601b6001356025565
   - `uncles`: `Array` - Array of uncle hashes.
  ##### Example
  ```js
-var info = web3.eth.getBlock(3150);
+var info = web3.pi.getBlock(3150);
 console.log(info);
 /*
 {
@@ -1069,39 +1069,39 @@ console.log(info);
 */
 ```
  ***
- #### web3.eth.getBlockTransactionCount
-     web3.eth.getBlockTransactionCount(hashStringOrBlockNumber [, callback])
+ #### web3.pi.getBlockTransactionCount
+     web3.pi.getBlockTransactionCount(hashStringOrBlockNumber [, callback])
  Returns the number of transaction in a given block.
  ##### Parameters
- 1. `String|Number` - The block number or hash. Or the string `"earliest"`, `"latest"` or `"pending"` as in the [default block parameter](#web3ethdefaultblock).
+ 1. `String|Number` - The block number or hash. Or the string `"earliest"`, `"latest"` or `"pending"` as in the [default block parameter](#web3pidefaultblock).
 2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `Number` - The number of transactions in the given block.
  ##### Example
  ```js
-var number = web3.eth.getBlockTransactionCount("0x407d73d8a49eeb85d32cf465507dd71d507100c1");
+var number = web3.pi.getBlockTransactionCount("0x407d73d8a49eeb85d32cf465507dd71d507100c1");
 console.log(number); // 1
 ```
  ***
- #### web3.eth.getUncle
-     web3.eth.getUncle(blockHashStringOrNumber, uncleNumber [, returnTransactionObjects] [, callback])
+ #### web3.pi.getUncle
+     web3.pi.getUncle(blockHashStringOrNumber, uncleNumber [, returnTransactionObjects] [, callback])
  Returns a blocks uncle by a given uncle index position.
  ##### Parameters
- 1. `String|Number` - The block number or hash. Or the string `"earliest"`, `"latest"` or `"pending"` as in the [default block parameter](#web3ethdefaultblock).
+ 1. `String|Number` - The block number or hash. Or the string `"earliest"`, `"latest"` or `"pending"` as in the [default block parameter](#web3pidefaultblock).
 2. `Number` - The index position of the uncle.
 3. `Boolean` - (optional, default `false`) If `true`, the returned block will contain all transactions as objects, if `false` it will only contains the transaction hashes.
 4. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
- `Object` - the returned uncle. For a return value see [web3.eth.getBlock()](#web3ethgetblock).
+ `Object` - the returned uncle. For a return value see [web3.pi.getBlock()](#web3pigetblock).
  **Note**: An uncle doesn't contain individual transactions.
  ##### Example
  ```js
-var uncle = web3.eth.getUncle(500, 0);
-console.log(uncle); // see web3.eth.getBlock
+var uncle = web3.pi.getUncle(500, 0);
+console.log(uncle); // see web3.pi.getBlock
  ```
  ***
- ##### web3.eth.getTransaction
-     web3.eth.getTransaction(transactionHash [, callback])
+ ##### web3.pi.getTransaction
+     web3.pi.getTransaction(transactionHash [, callback])
  Returns a transaction matching the given transaction hash.
  ##### Parameters
  1. `String` - The transaction hash.
@@ -1121,7 +1121,7 @@ console.log(uncle); // see web3.eth.getBlock
   - `input`: `String` - the data sent along with the transaction.
  ##### Example
  ```js
-var transaction = web3.eth.getTransaction('0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b');
+var transaction = web3.pi.getTransaction('0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b');
 console.log(transaction);
 /*
 {
@@ -1140,23 +1140,23 @@ console.log(transaction);
 */
  ```
  ***
- #### web3.eth.getTransactionFromBlock
+ #### web3.pi.getTransactionFromBlock
      getTransactionFromBlock(hashStringOrNumber, indexNumber [, callback])
  Returns a transaction based on a block hash or number and the transactions index position.
  ##### Parameters
- 1. `String` - A block number or hash. Or the string `"earliest"`, `"latest"` or `"pending"` as in the [default block parameter](#web3ethdefaultblock).
+ 1. `String` - A block number or hash. Or the string `"earliest"`, `"latest"` or `"pending"` as in the [default block parameter](#web3pidefaultblock).
 2. `Number` - The transactions index position.
 3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
- `Object` - A transaction object, see [web3.eth.getTransaction](#web3ethgettransaction):
+ `Object` - A transaction object, see [web3.pi.getTransaction](#web3pigettransaction):
  ##### Example
  ```js
-var transaction = web3.eth.getTransactionFromBlock('0x4534534534', 2);
-console.log(transaction); // see web3.eth.getTransaction
+var transaction = web3.pi.getTransactionFromBlock('0x4534534534', 2);
+console.log(transaction); // see web3.pi.getTransaction
  ```
  ***
- #### web3.eth.getTransactionReceipt
-     web3.eth.getTransactionReceipt(hashString [, callback])
+ #### web3.pi.getTransactionReceipt
+     web3.pi.getTransactionReceipt(hashString [, callback])
  Returns the receipt of a transaction by transaction hash.
  **Note** That the receipt is not available for pending transactions.
  ##### Parameters
@@ -1177,7 +1177,7 @@ console.log(transaction); // see web3.eth.getTransaction
   - `status `:  `String` - '0x0' indicates transaction failure , '0x1' indicates transaction succeeded. 
  ##### Example
 ```js
-var receipt = web3.eth.getTransactionReceipt('0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b');
+var receipt = web3.pi.getTransactionReceipt('0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b');
 console.log(receipt);
 {
   "transactionHash": "0x9fc76417374aa880d4449a1f7f31ec597f00b1f6f3dd2d66f4c9c6c445836d8b",
@@ -1194,59 +1194,59 @@ console.log(receipt);
 }
 ```
  ***
- #### web3.eth.getTransactionCount
-     web3.eth.getTransactionCount(addressHexString [, defaultBlock] [, callback])
+ #### web3.pi.getTransactionCount
+     web3.pi.getTransactionCount(addressHexString [, defaultBlock] [, callback])
  Get the numbers of transactions sent from this address.
  ##### Parameters
  1. `String` - The address to get the numbers of transactions from.
-2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.eth.defaultBlock](#web3ethdefaultblock).
+2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.pi.defaultBlock](#web3pidefaultblock).
 3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `Number` - The number of transactions sent from the given address.
  ##### Example
  ```js
-var number = web3.eth.getTransactionCount("0x407d73d8a49eeb85d32cf465507dd71d507100c1");
+var number = web3.pi.getTransactionCount("0x407d73d8a49eeb85d32cf465507dd71d507100c1");
 console.log(number); // 1
 ```
  ***
- #### web3.eth.sendTransaction
-     web3.eth.sendTransaction(transactionObject [, callback])
+ #### web3.pi.sendTransaction
+     web3.pi.sendTransaction(transactionObject [, callback])
  Sends a transaction to the network.
  ##### Parameters
  1. `Object` - The transaction object to send:
-  - `from`: `String` - The address for the sending account. Uses the [web3.eth.defaultAccount](#web3ethdefaultaccount) property, if not specified.
+  - `from`: `String` - The address for the sending account. Uses the [web3.pi.defaultAccount](#web3pidefaultaccount) property, if not specified.
   - `to`: `String` - (optional) The destination address of the message, left undefined for a contract-creation transaction.
   - `value`: `Number|String|BigNumber` - (optional) The value transferred for the transaction in Wei, also the endowment if it's a contract-creation transaction.
   - `gas`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The amount of gas to use for the transaction (unused gas is refunded).
   - `gasPrice`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The price of gas for this transaction in wei, defaults to the mean network gas price.
-  - `data`: `String` - (optional) Either a [byte string](https://github.com/ethereum/wiki/wiki/Solidity,-Docs-and-ABI) containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code.
+  - `data`: `String` - (optional) Either a [byte string](https://github.com/pchain/wiki/wiki/Solidity,-Docs-and-ABI) containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code.
   - `nonce`: `Number`  - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
 2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
- If the transaction was a contract creation use [web3.eth.getTransactionReceipt()](#web3ethgettransactionreceipt) to get the contract address, after the transaction was mined.
+ If the transaction was a contract creation use [web3.pi.getTransactionReceipt()](#web3pigettransactionreceipt) to get the contract address, after the transaction was mined.
  ##### Example
  ```js
- // compiled solidity source code using https://chriseth.github.io/cpp-ethereum/
+ // compiled solidity source code using https://chriseth.github.io/cpp-pchain/
 var code = "603d80600c6000396000f3007c01000000000000000000000000000000000000000000000000000000006000350463c6888fa18114602d57005b6007600435028060005260206000f3";
- web3.eth.sendTransaction({data: code}, function(err, transactionHash) {
+ web3.pi.sendTransaction({data: code}, function(err, transactionHash) {
   if (!err)
     console.log(transactionHash); // "0x7f9fade1c0d57a7af66ab4ead7c2eb7b11a91385"
 });
 ```
  ***
- #### web3.eth.sendRawTransaction
-     web3.eth.sendRawTransaction(signedTransactionData [, callback])
- Sends an already signed transaction. For example can be signed using: https://github.com/SilentCicero/ethereumjs-accounts
+ #### web3.pi.sendRawTransaction
+     web3.pi.sendRawTransaction(signedTransactionData [, callback])
+ Sends an already signed transaction. For example can be signed using: https://github.com/SilentCicero/pchainjs-accounts
  ##### Parameters
  1. `String` - Signed transaction data in HEX format
 2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
- If the transaction was a contract creation use [web3.eth.getTransactionReceipt()](#web3ethgettransactionreceipt) to get the contract address, after the transaction was mined.
+ If the transaction was a contract creation use [web3.pi.getTransactionReceipt()](#web3pigettransactionreceipt) to get the contract address, after the transaction was mined.
  ##### Example
  ```js
-var Tx = require('ethereumjs-tx');
+var Tx = require('pchainjs-tx');
 var privateKey = new Buffer('e331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109', 'hex')
  var rawTx = {
   nonce: '0x00',
@@ -1261,14 +1261,14 @@ tx.sign(privateKey);
  var serializedTx = tx.serialize();
  //console.log(serializedTx.toString('hex'));
 //f889808609184e72a00082271094000000000000000000000000000000000000000080a47f74657374320000000000000000000000000000000000000000000000000000006000571ca08a8bbf888cfa37bbf0bb965423625641fc956967b81d12e23709cead01446075a01ce999b56a8a88504be365442ea61239198e23d1fce7d00fcfc5cd3b44b7215f
- web3.eth.sendRawTransaction('0x' + serializedTx.toString('hex'), function(err, hash) {
+ web3.pi.sendRawTransaction('0x' + serializedTx.toString('hex'), function(err, hash) {
   if (!err)
     console.log(hash); // "0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385"
 });
 ```
  ***
- #### web3.eth.sign
-     web3.eth.sign(address, dataToSign, [, callback])
+ #### web3.pi.sign
+     web3.pi.sign(address, dataToSign, [, callback])
  Signs data from a specific account. This account needs to be unlocked.
  ##### Parameters
  1. `String` - Address to sign with.
@@ -1285,58 +1285,58 @@ v = signature[128:130]
  Note that if you are using `ecrecover`, `v` will be either `"00"` or `"01"`. As a result, in order to use this value, you will have to parse it to an integer and then add `27`. This will result in either a `27` or a `28`.
  ##### Example
  ```js
-var result = web3.eth.sign("0x135a7de83802408321b74c322f8558db1679ac20",
+var result = web3.pi.sign("0x135a7de83802408321b74c322f8558db1679ac20",
     "0x9dd2c369a187b4e6b9c402f030e50743e619301ea62aa4c0737d4ef7e10a3d49"); // second argument is web3.sha3("xyz")
 console.log(result); // "0x30755ed65396facf86c53e6217c52b4daebe72aa4941d89635409de4c9c7f9466d4e9aaec7977f05e923889b33c0d0dd27d7226b6e6f56ce737465c5cfd04be400"
 ```
  ***
- #### web3.eth.call
-     web3.eth.call(callObject [, defaultBlock] [, callback])
+ #### web3.pi.call
+     web3.pi.call(callObject [, defaultBlock] [, callback])
  Executes a message call transaction, which is directly executed in the VM of the node, but never mined into the blockchain.
  ##### Parameters
- 1. `Object` - A transaction object see [web3.eth.sendTransaction](#web3ethsendtransaction), with the difference that for calls the `from` property is optional as well.
-2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.eth.defaultBlock](#web3ethdefaultblock).
+ 1. `Object` - A transaction object see [web3.pi.sendTransaction](#web3pisendtransaction), with the difference that for calls the `from` property is optional as well.
+2. `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.pi.defaultBlock](#web3pidefaultblock).
 3. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
  `String` - The returned data of the call, e.g. a codes functions return value.
  ##### Example
  ```js
-var result = web3.eth.call({
+var result = web3.pi.call({
     to: "0xc4abd0339eb8d57087278718986382264244252f", 
     data: "0xc6888fa10000000000000000000000000000000000000000000000000000000000000003"
 });
 console.log(result); // "0x0000000000000000000000000000000000000000000000000000000000000015"
 ```
  ***
- #### web3.eth.estimateGas
-     web3.eth.estimateGas(callObject [, callback])
+ #### web3.pi.estimateGas
+     web3.pi.estimateGas(callObject [, callback])
  Executes a message call or transaction, which is directly executed in the VM of the node, but never mined into the blockchain and returns the amount of the gas used.
  ##### Parameters
- See [web3.eth.sendTransaction](#web3ethsendtransaction), except that all properties are optional.
+ See [web3.pi.sendTransaction](#web3pisendtransaction), except that all properties are optional.
  ##### Returns
  `Number` - the used gas for the simulated call/transaction.
  ##### Example
  ```js
-var result = web3.eth.estimateGas({
+var result = web3.pi.estimateGas({
     to: "0xc4abd0339eb8d57087278718986382264244252f", 
     data: "0xc6888fa10000000000000000000000000000000000000000000000000000000000000003"
 });
 console.log(result); // "0x0000000000000000000000000000000000000000000000000000000000000015"
 ```
  ***
- #### web3.eth.filter
+ #### web3.pi.filter
  ```js
 // can be 'latest' or 'pending'
-var filter = web3.eth.filter(filterString);
+var filter = web3.pi.filter(filterString);
 // OR object are log filter options
-var filter = web3.eth.filter(options);
+var filter = web3.pi.filter(options);
  // watch for changes
 filter.watch(function(error, result){
   if (!error)
     console.log(result);
 });
  // Additionally you can start watching right away, by passing a callback:
-web3.eth.filter(options, function(error, result){
+web3.pi.filter(options, function(error, result){
   if (!error)
     console.log(result);
 });
@@ -1368,7 +1368,7 @@ web3.eth.filter(options, function(error, result){
  **Note** For event filter return values see [Contract Events](#contract-events)
  ##### Example
  ```js
-var filter = web3.eth.filter({toBlock:'pending'});
+var filter = web3.pi.filter({toBlock:'pending'});
  filter.watch(function (error, log) {
   console.log(log); //  {"address":"0x0000000000000000000000000000000000000000", "data":"0x0000000000000000000000000000000000000000000000000000000000000000", ...}
 });
@@ -1379,16 +1379,16 @@ var myResults = filter.get(function(error, logs){ ... });
 filter.stopWatching();
  ```
  ***
- #### web3.eth.contract
-     web3.eth.contract(abiArray)
+ #### web3.pi.contract
+     web3.pi.contract(abiArray)
  Creates a contract object for a solidity contract, which can be used to initiate contracts on an address.
-You can read more about events [here](https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI#example-javascript-usage).
+You can read more about events [here](https://github.com/pchain/wiki/wiki/Pchain-Contract-ABI#example-javascript-usage).
  ##### Parameters
  1. `Array` - ABI array with descriptions of functions and events of the contract.
  ##### Returns
  `Object` - A contract object, which can be initiated as follows:
  ```js
-var MyContract = web3.eth.contract(abiArray);
+var MyContract = web3.pi.contract(abiArray);
  // instantiate by address
 var contractInstance = MyContract.at(address);
  // deploy new contract
@@ -1411,8 +1411,8 @@ const solc = require('solc')
 let compiledContract = solc.compile(source, 1);
 let abi = compiledContract.contracts['nameContract'].interface;
 let bytecode = compiledContract.contracts['nameContract'].bytecode;
-let gasEstimate = web3.eth.estimateGas({data: bytecode});
-let MyContract = web3.eth.contract(JSON.parse(abi));
+let gasEstimate = web3.pi.estimateGas({data: bytecode});
+let MyContract = web3.pi.contract(JSON.parse(abi));
  var myContractReturned = MyContract.new(param1, param2, {
    from:mySenderAddress,
    data:bytecode,
@@ -1459,7 +1459,7 @@ var abi = [{
      inputs: [{name: 'a', type: 'int', indexed: true},{name: 'b', type: 'bool', indexed: false}]
 }];
  // creation of contract object
-var MyContract = web3.eth.contract(abi);
+var MyContract = web3.pi.contract(abi);
  // initiate contract for an address
 var myContractInstance = MyContract.at('0xc4abd0339eb8d57087278718986382264244252f');
  // call constant function
@@ -1468,7 +1468,7 @@ console.log(result) // '0x25434534534'
  // send a transaction to a function
 myContractInstance.myStateChangingMethod('someParam1', 23, {value: 200, gas: 2000});
  // short hand style
-web3.eth.contract(abi).at(address).myAwesomeMethod(...);
+web3.pi.contract(abi).at(address).myAwesomeMethod(...);
  // create filter
 var filter = myContractInstance.myEvent({a: 5}, function (error, result) {
   if (!error)
@@ -1500,15 +1500,15 @@ var myCallData = myContractInstance.myMethod.getData(param1 [, param2, ...]);
  The contract object exposes the contract's methods, which can be called using parameters and a transaction object.
  ##### Parameters
  - `String|Number|BigNumber` - (optional) Zero or more parameters of the function. If passing in a string, it must be formatted as a hex number, e.g. "0xdeadbeef" If you have already created BigNumber object, then you can just pass it too.
-- `Object` - (optional) The (previous) last parameter can be a transaction object, see [web3.eth.sendTransaction](#web3ethsendtransaction) parameter 1 for more. **Note**: `data` and `to` properties will not be taken into account.
-- `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.eth.defaultBlock](#web3ethdefaultblock).
+- `Object` - (optional) The (previous) last parameter can be a transaction object, see [web3.pi.sendTransaction](#web3pisendtransaction) parameter 1 for more. **Note**: `data` and `to` properties will not be taken into account.
+- `Number|String` - (optional) If you pass this parameter it will not use the default block set with [web3.pi.defaultBlock](#web3pidefaultblock).
 - `Function` - (optional) If you pass a callback as the last parameter the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
  ##### Returns
- `String` - If its a call the result data, if its a send transaction a created contract address, or the transaction hash, see [web3.eth.sendTransaction](#web3ethsendtransaction) for details.
+ `String` - If its a call the result data, if its a send transaction a created contract address, or the transaction hash, see [web3.pi.sendTransaction](#web3pisendtransaction) for details.
  ##### Example
  ```js
 // creation of contract object
-var MyContract = web3.eth.contract(abi);
+var MyContract = web3.pi.contract(abi);
  // initiate contract for an address
 var myContractInstance = MyContract.at('0x78e97bcc5b5dd9ed228fed7a4887c0d7287344a9');
  var result = myContractInstance.myConstantMethod('myParam');
@@ -1530,10 +1530,10 @@ var event = myContractInstance.myEvent([{valueA: 23}] [, additionalFilterObject]
     console.log(result);
 });
  ```
- You can use events like [filters](#web3ethfilter) and they have the same methods, but you pass different objects to create the event filter.
+ You can use events like [filters](#web3pifilter) and they have the same methods, but you pass different objects to create the event filter.
  ##### Parameters
  1. `Object` - Indexed return values you want to filter the logs by, e.g. `{'valueA': 1, 'valueB': [myFirstAddress, mySecondAddress]}`. By default all filter values are set to `null`. It means, that they will match any event of given type sent from this contract.
-2. `Object` - Additional filter options, see [filters](#web3ethfilter) parameter 1 for more. By default filterObject has field 'address' set to address of the contract. Also first topic is the signature of event.
+2. `Object` - Additional filter options, see [filters](#web3pifilter) parameter 1 for more. By default filterObject has field 'address' set to address of the contract. Also first topic is the signature of event.
 3. `Function` - (optional) If you pass a callback as the last parameter it will immediately start watching and you don't need to call `myEvent.watch(function(){})`. See [this note](#using-callbacks) for details.
  ##### Callback return
  `Object` - An event object as follows:
@@ -1548,7 +1548,7 @@ var event = myContractInstance.myEvent([{valueA: 23}] [, additionalFilterObject]
 - `transactionHash`: `String`, 32 Bytes - hash of the transactions this log was created from.
  ##### Example
  ```js
-var MyContract = web3.eth.contract(abi);
+var MyContract = web3.pi.contract(abi);
 var myContractInstance = MyContract.at('0x78e97bcc5b5dd9ed228fed7a4887c0d7287344a9');
  // watch for an event with {some: 'args'}
 var myEvent = myContractInstance.myEvent({some: 'args'}, {fromBlock: 0, toBlock: 'latest'});
@@ -1578,13 +1578,13 @@ var events = myContractInstance.allEvents([additionalFilterObject], function(err
  ```
  Will call the callback for all events which are created by this contract.
  ##### Parameters
- 1. `Object` - Additional filter options, see [filters](#web3ethfilter) parameter 1 for more. By default filterObject has field 'address' set to address of the contract. This method sets the topic to the signature of event, and does not support additional topics.
+ 1. `Object` - Additional filter options, see [filters](#web3pifilter) parameter 1 for more. By default filterObject has field 'address' set to address of the contract. This method sets the topic to the signature of event, and does not support additional topics.
 2. `Function` - (optional) If you pass a callback as the last parameter it will immediately start watching and you don't need to call `myEvent.watch(function(){})`. See [this note](#using-callbacks) for details.
  ##### Callback return
  `Object` - See [Contract Events](#contract-events) for more.
  ##### Example
  ```js
-var MyContract = web3.eth.contract(abi);
+var MyContract = web3.pi.contract(abi);
 var myContractInstance = MyContract.at('0x78e97bcc5b5dd9ed228fed7a4887c0d7287344a9');
  // watch for an event with {some: 'args'}
 var events = myContractInstance.allEvents({fromBlock: 0, toBlock: 'latest'});
@@ -1598,9 +1598,9 @@ events.get(function(error, logs){ ... });
 events.stopWatching();
 ```
  ****
- #### web3.eth.getCompilers
-## Compiling features being deprecated https://github.com/ethereum/EIPs/issues/209
-    web3.eth.getCompilers([callback])
+ #### web3.pi.getCompilers
+## Compiling features being deprecated https://github.com/pchain/EIPs/issues/209
+    web3.pi.getCompilers([callback])
  Gets a list of available compilers.
  ##### Parameters
  1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
@@ -1608,12 +1608,12 @@ events.stopWatching();
  `Array` - An array of strings of available compilers.
  ##### Example
  ```js
-var number = web3.eth.getCompilers();
+var number = web3.pi.getCompilers();
 console.log(number); // ["lll", "solidity", "serpent"]
 ```
  ***
- #### web3.eth.compile.solidity
-     web3.eth.compile.solidity(sourceString [, callback])
+ #### web3.pi.compile.solidity
+     web3.pi.compile.solidity(sourceString [, callback])
  Compiles solidity source code.
  ##### Parameters
  1. `String` - The solidity source code.
@@ -1628,7 +1628,7 @@ var source = "" +
     "       return a * 7;\n" +
     "   }\n" +
     "}\n";
-var compiled = web3.eth.compile.solidity(source);
+var compiled = web3.pi.compile.solidity(source);
 console.log(compiled); 
 // {
   "test": {
@@ -1668,7 +1668,7 @@ console.log(compiled);
 }
 ```
  ***
- #### web3.eth.compile.lll
+ #### web3.pi.compile.lll
      web3. eth.compile.lll(sourceString [, callback])
  Compiles LLL source code.
  ##### Parameters
@@ -1679,12 +1679,12 @@ console.log(compiled);
  ##### Example
  ```js
 var source = "...";
- var code = web3.eth.compile.lll(source);
+ var code = web3.pi.compile.lll(source);
 console.log(code); // "0x603880600c6000396000f3006001600060e060020a600035048063c6888fa114601857005b6021600435602b565b8060005260206000f35b600081600702905091905056"
 ```
  ***
- #### web3.eth.compile.serpent
-     web3.eth.compile.serpent(sourceString [, callback])
+ #### web3.pi.compile.serpent
+     web3.pi.compile.serpent(sourceString [, callback])
  Compiles serpent source code.
  ##### Parameters
  1. `String` - The serpent source code.
@@ -1693,15 +1693,15 @@ console.log(code); // "0x603880600c6000396000f3006001600060e060020a600035048063c
  `String` - The compiled serpent code as HEX string.
  ```js
 var source = "...";
- var code = web3.eth.compile.serpent(source);
+ var code = web3.pi.compile.serpent(source);
 console.log(code); // "0x603880600c6000396000f3006001600060e060020a600035048063c6888fa114601857005b6021600435602b565b8060005260206000f35b600081600702905091905056"
 ```
  ***
- #### web3.eth.namereg
-     web3.eth.namereg
+ #### web3.pi.namereg
+     web3.pi.namereg
  Returns GlobalRegistrar object.
  ##### Usage
- see [namereg](https://github.com/ethereum/web3.js/blob/master/example/namereg.html) example.
+ see [namereg](https://github.com/pchain/web3.js/blob/master/example/namereg.html) example.
  ***
  ### web3.db
  #### web3.db.putString
@@ -1764,7 +1764,7 @@ console.log(value); // "0x4f554b443"
 ```
  ***
  ### web3.shh
- [Whisper  Overview](https://github.com/ethereum/wiki/wiki/Whisper-Overview)
+ [Whisper  Overview](https://github.com/pchain/wiki/wiki/Whisper-Overview)
  ##### Example
  ```js
 var shh = web3.shh;
@@ -1870,9 +1870,9 @@ filter.watch(function(error, result){
   - `payload`: `String` - The payload of the message.
   - `workProved`: `Number` - Integer of the work this message required before it was send (?).
  ***
- #### web3.eth.sendIBANTransaction
+ #### web3.pi.sendIBANTransaction
  ```js
-var txHash = web3.eth.sendIBANTransaction('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8', 'XE81ETHXREGGAVOFYORK', 0x100);
+var txHash = web3.pi.sendIBANTransaction('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8', 'XE81ETHXREGGAVOFYORK', 0x100);
 ```
  Sends IBAN transaction from user account to destination IBAN address.
  ##### Parameters
@@ -1880,88 +1880,88 @@ var txHash = web3.eth.sendIBANTransaction('0x00c5496aee77c1ba1f0854206a26dda82a8
 - `string` - IBAN address to which we want to send transaction
 - `value` - value that we want to send in IBAN transaction
  ***
- #### web3.eth.iban
+ #### web3.pi.iban
  ```js
-var i = new web3.eth.iban("XE81ETHXREGGAVOFYORK");
+var i = new web3.pi.iban("XE81ETHXREGGAVOFYORK");
 ```
  ***
- #### web3.eth.iban.fromAddress
+ #### web3.pi.iban.fromAddress
  ```js
-var i = web3.eth.iban.fromAddress('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8');
+var i = web3.pi.iban.fromAddress('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8');
 console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS
 ```
  ***
- #### web3.eth.iban.fromBban
+ #### web3.pi.iban.fromBban
  ```js
-var i = web3.eth.iban.fromBban('ETHXREGGAVOFYORK');
+var i = web3.pi.iban.fromBban('ETHXREGGAVOFYORK');
 console.log(i.toString()); // "XE81ETHXREGGAVOFYORK"
 ```
  ***
- #### web3.eth.iban.createIndirect
+ #### web3.pi.iban.createIndirect
  ```js
-var i = web3.eth.iban.createIndirect({
+var i = web3.pi.iban.createIndirect({
   institution: "XREG",
   identifier: "GAVOFYORK"
 });
 console.log(i.toString()); // "XE81ETHXREGGAVOFYORK"
 ```
  ***
- #### web3.eth.iban.isValid
+ #### web3.pi.iban.isValid
  ```js
-var valid = web3.eth.iban.isValid("XE81ETHXREGGAVOFYORK");
+var valid = web3.pi.iban.isValid("XE81ETHXREGGAVOFYORK");
 console.log(valid); // true
- var valid2 = web3.eth.iban.isValid("XE82ETHXREGGAVOFYORK");
+ var valid2 = web3.pi.iban.isValid("XE82ETHXREGGAVOFYORK");
 console.log(valid2); // false, cause checksum is incorrect
- var i = new web3.eth.iban("XE81ETHXREGGAVOFYORK");
+ var i = new web3.pi.iban("XE81ETHXREGGAVOFYORK");
 var valid3 = i.isValid();
 console.log(valid3); // true
  ```
  ***
- #### web3.eth.iban.isDirect
+ #### web3.pi.iban.isDirect
  ```js
-var i = new web3.eth.iban("XE81ETHXREGGAVOFYORK");
+var i = new web3.pi.iban("XE81ETHXREGGAVOFYORK");
 var direct = i.isDirect();
 console.log(direct); // false
 ```
  ***
- #### web3.eth.iban.isIndirect
+ #### web3.pi.iban.isIndirect
  ```js
-var i = new web3.eth.iban("XE81ETHXREGGAVOFYORK");
+var i = new web3.pi.iban("XE81ETHXREGGAVOFYORK");
 var indirect = i.isIndirect();
 console.log(indirect); // true
 ```
  ***
- #### web3.eth.iban.checksum
+ #### web3.pi.iban.checksum
  ```js
-var i = new web3.eth.iban("XE81ETHXREGGAVOFYORK");
+var i = new web3.pi.iban("XE81ETHXREGGAVOFYORK");
 var checksum = i.checksum();
 console.log(checksum); // "81"
 ```
  ***
- #### web3.eth.iban.institution
+ #### web3.pi.iban.institution
  ```js
-var i = new web3.eth.iban("XE81ETHXREGGAVOFYORK");
+var i = new web3.pi.iban("XE81ETHXREGGAVOFYORK");
 var institution = i.institution();
 console.log(institution); // 'XREG'
 ```
  ***
- #### web3.eth.iban.client
+ #### web3.pi.iban.client
  ```js
-var i = new web3.eth.iban("XE81ETHXREGGAVOFYORK");
+var i = new web3.pi.iban("XE81ETHXREGGAVOFYORK");
 var client = i.client();
 console.log(client); // 'GAVOFYORK'
 ```
  ***
- #### web3.eth.iban.address
+ #### web3.pi.iban.address
  ```js
-var i = new web3.eth.iban('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
+var i = new web3.pi.iban('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
 var address = i.address();
 console.log(address); // '00c5496aee77c1ba1f0854206a26dda82a81d6d8'
 ```
  ***
- #### web3.eth.iban.toString
+ #### web3.pi.iban.toString
  ```js
-var i = new web3.eth.iban('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
+var i = new web3.pi.iban('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
 console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 ```
 ***
