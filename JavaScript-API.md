@@ -177,6 +177,9 @@
       - [web3.del.cancelCandidate](#web3delcancelcandidate)
         - [Returns](#returns-79)
         - [Example](#example-85)
+      - [web3.del.checkCandidate](#web3delcheckcandidate)
+        - [Returns](#returns-80)
+        - [Example](#example-86)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
  # Web3 JavaScript app API
@@ -2377,6 +2380,29 @@ var voteHash  = web3.getVoteHash(from,pubkey,amount,salt);
  var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
  var gasPrice = null:
  web3.del.cancelCandidate(from,gasPrice,function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+
+```
+
+***
+ #### web3.del.checkCandidate
+     web3.del.checkCandidate(from,blockNumber [, callback])
+ CReturns the candidate status of the account of given address.
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address who triggers the action
+ 2. `blockNumber`: QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending"
+
+ ##### Returns
+  1. `candidate`: Boolean - Candidate Flag of the given address
+  2. `commission`: QUANTITY - commission percentage of Candidate Address
+
+ ##### Example
+ ```js
+ var from = "0xd833b6738285f4a50cf42cf1a40c4000256589d4";
+ web3.del.checkCandidate(from,"latest",function(err, result) {
   if (!err)
     console.log(result); 
 });
