@@ -359,8 +359,8 @@ name, key)](#web3dbgetstring)
     * [withdrawFromMainChain(from,amount,chainId,txHash)](#web3chainwithdrawfrommainchain)
     * [signAddress(from,privateKey)](#web3chainsignaddress)
   * [tdm](#web3tdm)
-    * [voteNextEpoch(from,voteHash)](#web3tdmvotenextepoch)
-    * [revealVote(from,pubkey,amount,salt,signature)](#web3tdmrevealvote)
+    * [voteNextEpoch(from,voteHash,gasPrice)](#web3tdmvotenextepoch)
+    * [revealVote(from,pubkey,amount,salt,signature,gasPrice)](#web3tdmrevealvote)
     * [getCurrentEpochNumber](#web3tdmgetcurrentepochnumber)
     * [getEpoch(number)](#web3tdmgetepoch)
     * [getNextEpochVote](#web3tdmgetnextepochvote)
@@ -2149,12 +2149,13 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 
 ***
  #### web3.tdm.voteNextEpoch
-     web3.tdm.voteNextEpoch(from,voteHash [, callback])
+     web3.tdm.voteNextEpoch(from,voteHash,gasPrice [, callback])
  Send hash of Vote for the next epoch
 
  ##### Parameters
  1. `from`: address, 20 Bytes - the address who triggers the action
 2. `voteHash`: hex string, 32 Bytes - hash of the vote. (How to get the vote hash, use Keccak-256 (not the standardized SHA3-256) example: keccak256(from + pubkey + amount + salt) ),see [web3.getVoteHash](#web3getVoteHash)
+3. `gasPrice`: hex string - (if set to null,system will give default value(1 gwei) ) gas price from the request
 
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
@@ -2167,8 +2168,9 @@ var amount = "0x1f4";
 var salt = "ABCD";
 var voteHash  = web3.getVoteHash(from,pubkey,amount,salt);
 // "0x78701448b4ee6fc4edc940266bcebc3e21b1b3c208957cb081cfba5a629beb72"
+var gasPrice = null:
 
- web3.tdm.voteNextEpoch(from,voteHash, function(err, hash) {
+ web3.tdm.voteNextEpoch(from,voteHash,gasPrice, function(err, hash) {
   if (!err)
     console.log(hash); 
 });
@@ -2186,6 +2188,7 @@ var voteHash  = web3.getVoteHash(from,pubkey,amount,salt);
 3. `amount`: hex string - the amount of vote
 4. `salt`: string - salt string
 5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [chain_signAddress](#web3chainsignaddress))
+6. `gasPrice`: hex string - (if set to null,system will give default value(1 gwei) ) gas price from the request
 
  ##### Returns
  `String` - The 32 Bytes transaction hash as HEX string.
@@ -2197,7 +2200,8 @@ var voteHash  = web3.getVoteHash(from,pubkey,amount,salt);
  var amount = "0x152D02C7E14AF6800000";
  var salt = "salt":
  var signature = "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73";
- web3.tdm.revealVote(from,voteHash, function(err, hash) {
+ var gasPrice = null:
+ web3.tdm.revealVote(from,pubkey,amount,salt,signature, gasPrice,function(err, hash) {
   if (!err)
     console.log(hash); 
 });
