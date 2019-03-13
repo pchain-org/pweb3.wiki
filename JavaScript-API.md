@@ -2179,7 +2179,7 @@ var gasPrice = null:
 
 ***
  #### web3.tdm.revealVote
-     web3.tdm.revealVote(from,pubkey,amount,salt,signature [, callback])
+     web3.tdm.revealVote(from,pubkey,amount,salt,signature,gasPrice [, callback])
  Reveal the vote, the content of vote should matched with the hash which provided in tdm_voteNextEpoch
 
  ##### Parameters
