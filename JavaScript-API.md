@@ -145,6 +145,9 @@
       - [web3.chain.signAddress](#web3chainsignaddress)
         - [Returns](#returns-69)
         - [Example](#example-75)
+      - [web3.chain.setBlockReward](#web3chainsetblockreward)
+      - [web3.chain.getBlockReward](#web3chaingetblockeeward)
+      - [web3.chain.getAllChains](#web3chaingetallchains)
     - [web3.tdm](#web3tdm)
       - [web3.tdm.voteNextEpoch](#web3tdmvotenextepoch)
         - [Returns](#returns-70)
@@ -164,6 +167,7 @@
       - [web3.tdm.getNextEpochValidators](#web3tdmgetnextepochvalidators)
         - [Returns](#returns-75)
         - [Example](#example-81)
+      - [web3.tdm.generatePrivateValidator](#web3tdmgenerateprivatevalidator)
     - [web3.del](#web3del)
       - [web3.del.delegate](#web3deldelegate)
         - [Returns](#returns-76)
@@ -358,6 +362,9 @@ name, key)](#web3dbgetstring)
     * [withdrawFromChildChain(from,amount,gasPrice)](#web3chainwithdrawfromchildchain)
     * [withdrawFromMainChain(from,amount,chainId,txHash)](#web3chainwithdrawfrommainchain)
     * [signAddress(from,privateKey)](#web3chainsignaddress)
+    * [setBlockReward(from,reward)](#web3chainsetblockreward)
+    * [getBlockReward(blockNumber)](#web3chaingetblockeeward)
+    * [getAllChains()](#web3chaingetallchains)
   * [tdm](#web3tdm)
     * [voteNextEpoch(from,voteHash,gasPrice)](#web3tdmvotenextepoch)
     * [revealVote(from,pubkey,amount,salt,signature,gasPrice)](#web3tdmrevealvote)
@@ -365,6 +372,7 @@ name, key)](#web3dbgetstring)
     * [getEpoch(number)](#web3tdmgetepoch)
     * [getNextEpochVote](#web3tdmgetnextepochvote)
     * [getNextEpochValidators](#web3tdmgetnextepochvalidators)
+    * [generatePrivateValidator(from)](#web3tdmgenerateprivatevalidator)
   * [del](#web3del)
     * [delegate(from,candidate,amount,gasPrice)](#web3deldelegate)
     * [cancelDelegate(from,candidate,amount,gasPrice)](#web3delcanceldelegate)
@@ -2148,6 +2156,81 @@ console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
 ```
 
 ***
+ #### web3.chain.setBlockReward
+     web3.chain.setBlockReward(from,reward [, callback])
+ Set the Reward of each block for the CHILD CHAIN, only Child Chain Owner is allowed to send this tx. The Block Reward change will effect on the next block after this tx be mined.
+
+  The Block Reward will be charged from Child Chain Address 0x0000000000000000000000000000000000000064 balance, which accept anyone to transfer their contribution
+
+ ##### Parameters
+
+1. `from`: address, 20 Bytes - Owner Address of child chain
+2. `reward`: hex string - The reward of each block
+
+ ##### Returns
+ `hash`, string - the transaction hash
+
+ ##### Example
+ ```js
+ var from = "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109";
+ var award = "0x1";
+ web3.chain.setBlockReward(from,award, function(err, hash) {
+  if (!err)
+    console.log(hash); 
+});
+```
+
+***
+ #### web3.chain.getBlockReward
+     web3.chain.getBlockReward(blockNumber [, callback])
+ Get the Reward of each block for the CHILD CHAIN
+
+ ##### Parameters
+
+1. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`
+
+ ##### Returns
+ `QUANTITY` - integer of the block reward in wei
+
+ ##### Example
+ ```js
+ var blockNumber = "0x670";
+ web3.chain.getBlockReward(blockNumber, function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
+
+***
+ #### web3.chain.getAllChains
+     web3.chain.getAllChains( [, callback])
+ Get all the Chain Info from the node (A synced Full node should have all the chains' info)
+
+ ##### Parameters
+
+none
+
+ ##### Returns
+ `Object` - The chain info object
+  - `chain_id`: `String` - The chain id of the chain.
+  - `owner`: `Address`, 20 Bytes - The owner address of the chain.
+  - `current_epoch`: `Number` - The current epoch number of the chain.
+  - `epoch_start_time`: `Time` - The start time of the current epoch
+  - `validators`: `Array` - Array of validator object
+    - `address`: `Address` - Address of the Validator
+  - `voting_power`: `QUANTITY` - Voting Power (Stack) of the Validator
+
+ ##### Example
+ ```js
+
+ web3.chain.getAllChains(function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
+
+
+***
  #### web3.tdm.voteNextEpoch
      web3.tdm.voteNextEpoch(from,voteHash,gasPrice [, callback])
  Send hash of Vote for the next epoch
@@ -2281,6 +2364,28 @@ var gasPrice = null:
  ##### Example
  ```js
  web3.tdm.getNextEpochValidators(function(err, result) {
+  if (!err)
+    console.log(result); 
+});
+```
+
+***
+ #### web3.tdm.generatePrivateValidator
+     web3.tdm.generatePrivateValidator(from,[, callback])
+ Returns the generated BLS Public/Private Key associate with provided address
+
+ ##### Parameters
+ 1. `from`: address, 20 Bytes - the address
+
+ ##### Returns
+ 1. `address`: address, 20 Bytes - address from the request
+2. `consensus_pub_key`: hex string, 128 Bytes - the generated BLS Public Key
+3. `consensus_priv_key`: hex string, 32 Bytes - the generated BLS Private Key
+
+ ##### Example
+ ```js
+ var from = "0x1234567890123456789012345678901234567890";
+ web3.tdm.generatePrivateValidator(from,function(err, result) {
   if (!err)
     console.log(result); 
 });
