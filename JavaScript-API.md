@@ -5,7 +5,7 @@
     - [A note on big numbers in web3.js](#a-note-on-big-numbers-in-web3js)
   - [PWeb3 API Reference](#web3js-api-reference)
       - [web3.version.api](#web3versionapi)
-        - [Returns](#returns)
+        - [Returns](#returns)f
         - [Example](#example)
       - [web3.version.node](#web3versionnode)
         - [Returns](#returns-1)
@@ -2462,7 +2462,7 @@ var gasPrice = null:
  ##### Example
  ```js
  var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
- var securityDeposit = "0x152D02C7E14AF6800000";
+ var securityDeposit = "0x21e19e0c9bab2400000";
  var commission = 10;
  var gasPrice = null:
  web3.del.applyCandidate(from,securityDeposit,commission,gasPrice,function(err, result) {
