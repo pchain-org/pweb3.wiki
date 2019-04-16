@@ -2410,7 +2410,7 @@ var gasPrice = null:
  ```js
  var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
  var candidate = "0xB3544059698177F14968D29A25AFD0D6D65F4537";
- var amount = "0x152D02C7E14AF6800000";
+ var amount = "0x21e19e0c9bab2400000";
  var gasPrice = null:
  web3.del.delegate(from,candidate,amount,gasPrice,function(err, result) {
   if (!err)
