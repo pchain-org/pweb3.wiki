@@ -112,6 +112,8 @@
         - [Example](#example-18)
       - [web3.shh.filter](#web3shhfilter)
         - [Parameters](#parameters-26)
+      - [web3.pi.iban.toAddress](#web3piibantoAddress)
+      - [web3.pi.iban.toIban](#web3piibantoIban)
       - [web3.pi.iban.fromAddress](#web3piibanfromaddress)
       - [web3.pi.iban.fromBban](#web3piibanfrombban)
       - [web3.pi.iban.createIndirect](#web3piibancreateindirect)
