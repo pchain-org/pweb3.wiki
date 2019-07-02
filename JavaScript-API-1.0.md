@@ -187,7 +187,7 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
  # Web3 JavaScript app API
  **NOTE: These docs are for PWeb3.
- To make your app work on Pchain, you can use the `web3` object provided by the [PWeb3 library](https://github.com/PchainJS/PchainWeb3). Under the hood it communicates to a local node through [RPC calls](https://github.com/pchain-org/pchain/wiki/JSON-RPC). PWeb3 works with any Pchain node which exposes an RPC layer.
+ To make your app work on Pchain, you can use the `web3` object provided by the [PWeb3 library](https://github.com/pchain-org/pweb3). Under the hood it communicates to a local node through [RPC calls](https://github.com/pchain-org/pchain/wiki/JSON-RPC). PWeb3 works with any Pchain node which exposes an RPC layer.
  
  ## Getting Started
  * [Adding web3](#adding-web3)
