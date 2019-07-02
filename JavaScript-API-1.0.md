@@ -4,8 +4,6 @@
     - [Batch requests](#batch-requests)
     - [A note on big numbers in web3.js](#a-note-on-big-numbers-in-web3js)
   - [PWeb3 API Reference](#web3js-api-reference)
-
-   ## Web3.js API Reference
  * [web3](#web3)
   * [version](#web3versionapi)
      * [api](#web3versionapi)
