@@ -1821,7 +1821,7 @@ const web3 = new Web3('http://localhost:8545', null, options);
 
 ***
  #### web3.shh.addPrivateKey
-    web3.shh.addPrivateKey(privateKey[, callback])
+    web3.shh.addPrivateKey(privateKey,[callback])
  Stores a key pair derived from a private key, and returns its ID.
  ##### Parameters
  1. String - The private key as HEX bytes to import.
@@ -1835,6 +1835,60 @@ Promise<string> - The Key ID on success and an error on failure.
 web3.shh.addPrivateKey('0x8bda3abeb454847b515fa9b404cede50b1cc63cfdeddd4999d074284b4c21e15')
 .then(console.log);
 ```
+
+
+***
+ #### web3.shh.addSymKey
+    web3.shh.addSymKey(symKey,[callback])
+Stores the key, and returns its ID.
+ ##### Parameters
+ 1. String - The raw key for symmetric encryption as HEX bytes.
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+ ##### Returns
+Promise<string> - Returns the key ID on success and an error on failure.
+
+
+ ##### Example
+ ```js
+web3.shh.addSymKey('0x5e11b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e610f')
+.then(console.log);
+```
+
+
+
+***
+ #### web3.shh.deleteKeyPair
+    web3.shh.deleteKeyPair(id,[callback])
+    Deletes the specifies key if it exists.
+ ##### Parameters
+ 1. String - The key pair ID, returned by the creation functions (shh.newKeyPair and shh.addPrivateKey).
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+ ##### Returns
+Promise<boolean> - Returns true on success, error on failure.
+ ##### Example
+ ```js
+web3.shh.deleteKeyPair('3e22b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e610f')
+.then(console.log);
+```
+
+
+
+***
+ #### web3.shh.deleteSymKey
+    web3.shh.deleteSymKey(id,[callback])
+Deletes the symmetric key associated with the given ID.
+
+ ##### Parameters
+ 1. String - The key pair ID, returned by the creation functions (shh.newKeyPair and shh.addPrivateKey).
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+ ##### Returns
+Promise<boolean> - Returns true on success, error on failure.
+ ##### Example
+ ```js
+web3.shh.deleteSymKey('3e22b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e610f')
+.then(console.log);
+```
+
 
 
  ***
