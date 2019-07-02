@@ -4,261 +4,8 @@
     - [Batch requests](#batch-requests)
     - [A note on big numbers in web3.js](#a-note-on-big-numbers-in-web3js)
   - [PWeb3 API Reference](#web3js-api-reference)
-      - [web3.version.api](#web3versionapi)
-        - [Returns](#returns)
-        - [Example](#example)
-      - [web3.version.node](#web3versionnode)
-        - [Returns](#returns-1)
-        - [Example](#example-1)
-      - [web3.version.network](#web3versionnetwork)
-        - [Returns](#returns-2)
-        - [Example](#example-2)
-      - [web3.version.pchain](#web3versionpchain)
-        - [Returns](#returns-3)
-        - [Example](#example-3)
-      - [web3.version.whisper](#web3versionwhisper)
-        - [Returns](#returns-4)
-        - [Example](#example-4)
-      - [web3.isConnected](#web3isconnected)
-        - [Parameters](#parameters)
-        - [Returns](#returns-5)
-        - [Example](#example-5)
-      - [web3.setProvider](#web3setprovider)
-        - [Parameters](#parameters-1)
-        - [Returns](#returns-6)
-        - [Example](#example-6)
-      - [web3.currentProvider](#web3currentprovider)
-        - [Returns](#returns-7)
-        - [Example](#example-7)
-      - [web3.reset](#web3reset)
-        - [Parameters](#parameters-2)
-      - [web3.toHex](#web3tohex)
-        - [Parameters](#parameters-3)
-      - [web3.fromAscii](#web3fromascii)
-        - [Parameters](#parameters-4)
-      - [web3.fromDecimal](#web3fromdecimal)
-        - [Parameters](#parameters-5)
-      - [web3.toWei](#web3towei)
-      - [web3.getVoteHash](#web3getVoteHash)
-      - [web3.isAddress](#web3isaddress)
-        - [Parameters](#parameters-6)
-      - [web3.net.peerCount](#web3netpeercount)
-        - [Returns](#returns-8)
-        - [Example](#example-8)
-    - [web3.pi](#web3pi)
-        - [Example](#example-9)
-      - [web3.pi.defaultAccount](#web3pidefaultaccount)
-      - [web3.pi.syncing](#web3pisyncing)
-        - [Returns](#returns-9)
-      - [web3.pi.coinbase](#web3picoinbase)
-        - [Returns](#returns-10)
-        - [Example](#example-10)
-      - [web3.pi.mining](#web3pimining)
-        - [Returns](#returns-11)
-        - [Example](#example-11)
-      - [web3.pi.hashrate](#web3pihashrate)
-        - [Returns](#returns-12)
-        - [Example](#example-12)
-      - [web3.pi.gasPrice](#web3pigasprice)
-        - [Returns](#returns-13)
-        - [Example](#example-13)
-      - [web3.pi.accounts](#web3piaccounts)
-        - [Returns](#returns-14)
-        - [Example](#example-14)
-      - [web3.pi.blockNumber](#web3piblocknumber)
-        - [Returns](#returns-15)
-        - [Example](#example-15)
-      - [web3.pi.register](#web3piregister)
-        - [Parameters](#parameters-7)
-      - [web3.pi.getBalance](#web3pigetbalance)
-        - [Parameters](#parameters-8)
-      - [web3.pi.getFullBalance](#web3pigetfullbalance)
-      - [web3.pi.getCode](#web3pigetcode)
-        - [Parameters](#parameters-9)
-      - [web3.pi.getBlockTransactionCount](#web3pigetblocktransactioncount)
-        - [Parameters](#parameters-10)
-      - [web3.pi.getTransaction](#web3pigettransaction)
-        - [Parameters](#parameters-11)
-      - [web3.pi.getTransactionCount](#web3pigettransactioncount)
-        - [Parameters](#parameters-12)
-      - [web3.pi.sendRawTransaction](#web3pisendrawtransaction)
-        - [Parameters](#parameters-13)
-      - [web3.pi.call](#web3picall)
-        - [Parameters](#parameters-14)
-      - [web3.pi.filter](#web3pifilter)
-        - [Parameters](#parameters-15)
-        - [Example](#example-16)
-      - [Contract Methods](#contract-methods)
-        - [Parameters](#parameters-16)
-        - [Parameters](#parameters-17)
-        - [Parameters](#parameters-18)
-      - [web3.pi.compile.solidity](#web3picompilesolidity)
-        - [Parameters](#parameters-19)
-      - [web3.pi.compile.serpent](#web3picompileserpent)
-        - [Parameters](#parameters-20)
-      - [web3.db.getString](#web3dbgetstring)
-        - [Parameters](#parameters-21)
-      - [web3.db.putHex](#web3dbputhex)
-        - [Parameters](#parameters-22)
-      - [web3.db.getHex](#web3dbgethex)
-        - [Parameters](#parameters-23)
-    - [web3.shh](#web3shh)
-        - [Example](#example-17)
-      - [web3.shh.post](#web3shhpost)
-        - [Parameters](#parameters-24)
-      - [web3.shh.hasIdentity](#web3shhhasidentity)
-        - [Parameters](#parameters-25)
-      - [web3.shh.addToGroup](#web3shhaddtogroup)
-        - [Example](#example-18)
-      - [web3.shh.filter](#web3shhfilter)
-        - [Parameters](#parameters-26)
-      - [web3.pi.iban.toAddress](#web3piibantoAddress)
-      - [web3.pi.iban.toIban](#web3piibantoIban)
-      - [web3.pi.iban.fromAddress](#web3piibanfromaddress)
-      - [web3.pi.iban.fromBban](#web3piibanfrombban)
-      - [web3.pi.iban.createIndirect](#web3piibancreateindirect)
-      - [web3.pi.iban.isValid](#web3piibanisvalid)
-      - [web3.pi.iban.isDirect](#web3piibanisdirect)
-      - [web3.pi.iban.isIndirect](#web3piibanisindirect)
-      - [web3.pi.iban.checksum](#web3piibanchecksum)
-      - [web3.pi.iban.institution](#web3piibaninstitution)
-      - [web3.pi.iban.client](#web3piibanclient)
-      - [web3.pi.iban.address](#web3piibanaddress)
-      - [web3.pi.iban.toString](#web3piibantostring)
-    - [web3.chain](#web3chain)
-      - [web3.chain.createChildChain](#web3chaincreatechildchain)
-        - [Returns](#returns-63)
-        - [Example](#example-69)
-      - [web3.chain.joinChildChain](#web3chainjoinchildchain)
-        - [Returns](#returns-64)
-        - [Example](#example-70)
-      - [web3.chain.depositInMainChain](#web3chaindepositinmainchain)
-        - [Returns](#returns-65)
-        - [Example](#example-71)
-      - [web3.chain.depositInChildChain](#web3chaindepositinchildchain)
-        - [Returns](#returns-66)
-        - [Example](#example-72)
-      - [web3.chain.withdrawFromChildChain](#web3chainwithdrawfromchildchain)
-        - [Returns](#returns-67)
-        - [Example](#example-73)
-      - [web3.chain.withdrawFromMainChain](#web3chainwithdrawfrommainchain)
-        - [Returns](#returns-68)
-        - [Example](#example-74)
-      - [web3.chain.signAddress](#web3chainsignaddress)
-        - [Returns](#returns-69)
-        - [Example](#example-75)
-      - [web3.chain.setBlockReward](#web3chainsetblockreward)
-      - [web3.chain.getBlockReward](#web3chaingetblockreward)
-      - [web3.chain.getAllChains](#web3chaingetallchains)
-    - [web3.tdm](#web3tdm)
-      - [web3.tdm.voteNextEpoch](#web3tdmvotenextepoch)
-        - [Returns](#returns-70)
-        - [Example](#example-76)
-      - [web3.tdm.revealVote](#web3tdmrevealvote)
-        - [Returns](#returns-71)
-        - [Example](#example-77)
-      - [web3.tdm.getCurrentEpochNumber](#web3tdmgetcurrentepochnumber)
-        - [Returns](#returns-72)
-        - [Example](#example-78)
-      - [web3.tdm.getEpoch](#web3tdmgetepoch)
-        - [Returns](#returns-73)
-        - [Example](#example-79)
-      - [web3.tdm.getNextEpochVote](#web3tdmgetnextepochvote)
-        - [Returns](#returns-74)
-        - [Example](#example-80)
-      - [web3.tdm.getNextEpochValidators](#web3tdmgetnextepochvalidators)
-        - [Returns](#returns-75)
-        - [Example](#example-81)
-      - [web3.tdm.generatePrivateValidator](#web3tdmgenerateprivatevalidator)
-    - [web3.del](#web3del)
-      - [web3.del.delegate](#web3deldelegate)
-        - [Returns](#returns-76)
-        - [Example](#example-82)
-      - [web3.del.cancelDelegate](#web3delcanceldelegate)
-        - [Returns](#returns-77)
-        - [Example](#example-83)
-      - [web3.del.applyCandidate](#web3delapplycandidate)
-        - [Returns](#returns-78)
-        - [Example](#example-84)
-      - [web3.del.cancelCandidate](#web3delcancelcandidate)
-        - [Returns](#returns-79)
-        - [Example](#example-85)
-      - [web3.del.checkCandidate](#web3delcheckcandidate)
-        - [Returns](#returns-80)
-        - [Example](#example-86)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
- # Web3 JavaScript app API
- **NOTE: These docs are for PWeb3.
- To make your app work on Pchain, you can use the `web3` object provided by the [PWeb3 library](https://github.com/PchainJS/PchainWeb3). Under the hood it communicates to a local node through [RPC calls](https://github.com/pchain-org/pchain/wiki/JSON-RPC). PWeb3 works with any Pchain node which exposes an RPC layer.
- 
- ## Getting Started
- * [Adding web3](#adding-web3)
-* [Using Callbacks](#using-callbacks)
-* [Batch requests](#batch-requests)
-* [A note on big numbers in web3.js](#a-note-on-big-numbers-in-web3js)
-* [-> API Reference](#web3js-api-reference)
- ### Adding web3
- First you need to get web3.js into your project. This can be done using the following methods:
- - npm: `npm install pweb3`
-- bower: `bower install pweb3`
-- vanilla: link the `dist./pweb3.min.js`  
-
-Then you need to create a web3 instance, setting a provider.
-To make sure you don't overwrite the already set provider when in mist, check first if the web3 is available:
- ```js
-if (typeof web3 !== 'undefined') {
-  web3 = new Web3(web3.currentProvider);
-} else {
-  // set the provider you want from Web3.providers
-  web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545/pchain"));
-}
-```
- After that you can use the [API](web3js-api-reference) of the `web3` object.
- ### Using callbacks
- As this API is designed to work with a local RPC node, all its functions use synchronous HTTP requests by default.
- If you want to make an asynchronous request, you can pass an optional callback as the last parameter to most functions.
-All callbacks are using an [error first callback](http://fredkschott.com/post/2014/03/understanding-error-first-callbacks-in-node-js/) style:
- ```js
-web3.pi.getBlock(48, function(error, result){
-    if(!error)
-        console.log(JSON.stringify(result));
-    else
-        console.error(error);
-})
-```
- ### Batch requests
- Batch requests allow queuing up requests and processing them at once.
- **Note** Batch requests are not faster! In fact making many requests at once will in some cases be faster, as requests are processed asynchronously. Batch requests are mainly useful to ensure the serial processing of requests.
- ```js
-var batch = web3.createBatch();
-batch.add(web3.pi.getBalance.request('0x0000000000000000000000000000000000000000', 'latest', callback));
-batch.add(web3.pi.contract(abi).at(address).balance.request(address, callback2));
-batch.execute();
-```
- ### A note on big numbers in web3.js
- You will always get a BigNumber object for number values as JavaScript is not able to handle big numbers correctly.
-Look at the following examples:
- ```js
-"101010100324325345346456456456456456456"
-// "101010100324325345346456456456456456456"
-101010100324325345346456456456456456456
-// 1.0101010032432535e+38
-```
- web3.js depends on the [BigNumber Library](https://github.com/MikeMcl/bignumber.js/) and adds it automatically.
- ```js
-var balance = new BigNumber('131242344353464564564574574567456');
-// or var balance = web3.pi.getBalance(someAddress);
- balance.plus(21).toString(10); // toString(10) converts it to a number string
-// "131242344353464564564574574567477"
-```
- The next example wouldn't work as we have more than 20 floating points, therefore it is recommended to always keep your balance in *wei* and only transform it to other units when presenting to the user:
-```js
-var balance = new BigNumber('13124.234435346456466666457455567456');
- balance.plus(21).toString(10); // toString(10) converts it to a number string, but can only show upto 20 digits
-// "13145.23443534645646666646" // your number will be truncated after the 20th digit
-```
- ## Web3.js API Reference
+   ## Web3.js API Reference
  * [web3](#web3)
   * [version](#web3versionapi)
      * [api](#web3versionapi)
@@ -360,18 +107,6 @@ name, key)](#web3dbgetstring)
     * [hasKeyPair](#web3shhhasKeyPair)
     * [hasSymKey](#web3shhhasSymKey)
     * [post](#web3shhpost)
-
-    * [newIdentity()](#web3shhnewidentity)
-    * [hasIdentity(hexString)](#web3shhhaveidentity)
-    * [newGroup(_id, _who)](#web3shhnewgroup)
-    * [addToGroup(_id, _who)](#web3shhaddtogroup)
-
-    * [filter(object/string)](#web3shhfilter)
-      * [watch(callback)](#web3shhfilter)
-      * [stopWatching(callback)](#web3shhfilter)
-      * [get(callback)](#web3shhfilter)
-
-
   * [chain](#web3chain)
     * [createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gasPrice)](#web3chaincreatechildchain)
     * [joinChildChain(from,pubkey,chainId,depositAmount,signature,gasPrice)](#web3chainjoinchildchain)
@@ -396,6 +131,79 @@ name, key)](#web3dbgetstring)
     * [cancelDelegate(from,candidate,amount,gasPrice)](#web3delcanceldelegate)
     * [applyCandidate(from,securityDeposit,commission,gasPrice)](#web3delapplycandidate)
     * [cancelCandidate(from,gasPrice)](#web3delcancelcandidate)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+ # Web3 JavaScript app API
+ **NOTE: These docs are for PWeb3.
+ To make your app work on Pchain, you can use the `web3` object provided by the [PWeb3 library](https://github.com/PchainJS/PchainWeb3). Under the hood it communicates to a local node through [RPC calls](https://github.com/pchain-org/pchain/wiki/JSON-RPC). PWeb3 works with any Pchain node which exposes an RPC layer.
+ 
+ ## Getting Started
+ * [Adding web3](#adding-web3)
+* [Using Callbacks](#using-callbacks)
+* [Batch requests](#batch-requests)
+* [A note on big numbers in web3.js](#a-note-on-big-numbers-in-web3js)
+* [-> API Reference](#web3js-api-reference)
+ ### Adding web3
+ First you need to get web3.js into your project. This can be done using the following methods:
+ - npm: `npm install pweb3`
+- bower: `bower install pweb3`
+- vanilla: link the `dist./pweb3.min.js`  
+
+Then you need to create a web3 instance, setting a provider.
+To make sure you don't overwrite the already set provider when in mist, check first if the web3 is available:
+ ```js
+if (typeof web3 !== 'undefined') {
+  web3 = new Web3(web3.currentProvider);
+} else {
+  // set the provider you want from Web3.providers
+  web3 = new Web3(new Web3.providers.HttpProvider("http://localhost:8545/pchain"));
+}
+```
+ After that you can use the [API](web3js-api-reference) of the `web3` object.
+ ### Using callbacks
+ As this API is designed to work with a local RPC node, all its functions use synchronous HTTP requests by default.
+ If you want to make an asynchronous request, you can pass an optional callback as the last parameter to most functions.
+All callbacks are using an [error first callback](http://fredkschott.com/post/2014/03/understanding-error-first-callbacks-in-node-js/) style:
+ ```js
+web3.pi.getBlock(48, function(error, result){
+    if(!error)
+        console.log(JSON.stringify(result));
+    else
+        console.error(error);
+})
+```
+ ### Batch requests
+ Batch requests allow queuing up requests and processing them at once.
+ **Note** Batch requests are not faster! In fact making many requests at once will in some cases be faster, as requests are processed asynchronously. Batch requests are mainly useful to ensure the serial processing of requests.
+ ```js
+var batch = web3.createBatch();
+batch.add(web3.pi.getBalance.request('0x0000000000000000000000000000000000000000', 'latest', callback));
+batch.add(web3.pi.contract(abi).at(address).balance.request(address, callback2));
+batch.execute();
+```
+ ### A note on big numbers in web3.js
+ You will always get a BigNumber object for number values as JavaScript is not able to handle big numbers correctly.
+Look at the following examples:
+ ```js
+"101010100324325345346456456456456456456"
+// "101010100324325345346456456456456456456"
+101010100324325345346456456456456456456
+// 1.0101010032432535e+38
+```
+ web3.js depends on the [BigNumber Library](https://github.com/MikeMcl/bignumber.js/) and adds it automatically.
+ ```js
+var balance = new BigNumber('131242344353464564564574574567456');
+// or var balance = web3.pi.getBalance(someAddress);
+ balance.plus(21).toString(10); // toString(10) converts it to a number string
+// "131242344353464564564574574567477"
+```
+ The next example wouldn't work as we have more than 20 floating points, therefore it is recommended to always keep your balance in *wei* and only transform it to other units when presenting to the user:
+```js
+var balance = new BigNumber('13124.234435346456466666457455567456');
+ balance.plus(21).toString(10); // toString(10) converts it to a number string, but can only show upto 20 digits
+// "13145.23443534645646666646" // your number will be truncated after the 20th digit
+```
+
  ### Usage
  #### web3
 The `web3` object provides all methods.
