@@ -358,7 +358,7 @@ name, key)](#web3dbgetstring)
     * [getPublicKey](#web3shhgetPublicKey)
     * [getSymKey](#web3shhgetSymKey)
     * [hasKeyPair](#web3shhhasKeyPair)
-    * [hasKeyPair](#web3shhhasKeyPair)
+    * [hasSymKey](#web3shhhasSymKey)
     * [post](#web3shhpost)
 
     * [newIdentity()](#web3shhnewidentity)
@@ -1973,6 +1973,44 @@ web3.shh.getSymKey('af33b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e
 .then(console.log);
 > "0xa82a520aff70f7a989098376e48ec128f25f767085e84d7fb995a9815eebff0a"
 
+```
+
+***
+ #### web3.shh.hasKeyPair
+    web3.shh.hasKeyPair(id,[callback])
+Checks if the whisper node has a private key of a key pair matching the given ID.
+
+ ##### Parameters
+ 1. String - The key pair ID, returned by the creation functions (shh.newKeyPair and shh.addPrivateKey).
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+
+ ##### Returns
+Promise<boolean> - Returns true on if the key pair exist in the node, false if not. Error on failure.
+
+ ##### Example
+ ```js
+web3.shh.hasKeyPair('fe22b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e610f')
+.then(console.log);
+> true
+```
+
+***
+ #### web3.shh.hasSymKey
+    web3.shh.hasSymKey(id,[callback])
+Checks if there is a symmetric key stored with the given ID.
+
+ ##### Parameters
+ 1. String - The key pair ID, returned by the creation functions (shh.newSymKey, shh.addSymKey or shh.generateSymKeyFromPassword).
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+
+ ##### Returns
+Promise<boolean> - Returns true on if the symmetric key exist in the node, false if not. Error on failure.
+
+ ##### Example
+ ```js
+web3.shh.hasSymKey('f6dcf21ed6a17bd78d8c4c63195ab997b3b65ea683705501eae82d32667adc92')
+.then(console.log);
+> true
 ```
 
 
