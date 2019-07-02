@@ -327,6 +327,8 @@ var balance = new BigNumber('13124.234435346456466666457455567456');
     * [namereg](#web3pinamereg)
     * [sendIBANTransaction](#web3pisendibantransaction)
     * [iban](#web3piiban)
+      * [toAddress](#web3piibantoAddress)
+      * [toIban](#web3piibantoIban)
       * [fromAddress](#web3piibanfromaddress)
       * [fromBban](#web3piibanfrombban)
       * [createIndirect](#web3piibancreateindirect)
@@ -1895,6 +1897,21 @@ var txHash = web3.pi.sendIBANTransaction('0x00c5496aee77c1ba1f0854206a26dda82a81
  ```js
 var i = new web3.pi.iban("XE81ETHXREGGAVOFYORK");
 ```
+
+ ***
+ #### web3.pi.iban.toAddress
+ ```js
+var i = web3.pi.iban.toAddress('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
+console.log(i.toString()); // '0x00c5496aEe77C1bA1f0854206A26DdA82a81D6D8
+```
+
+ ***
+ #### web3.pi.iban.toIban
+ ```js
+var i = web3.pi.iban.toIban('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8');
+console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS
+```
+
  ***
  #### web3.pi.iban.fromAddress
  ```js
