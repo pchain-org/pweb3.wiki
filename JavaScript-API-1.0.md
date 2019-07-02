@@ -5,7 +5,7 @@
     - [A note on big numbers in web3.js](#a-note-on-big-numbers-in-web3js)
   - [PWeb3 API Reference](#web3js-api-reference)
       - [web3.version.api](#web3versionapi)
-        - [Returns](#returns)f
+        - [Returns](#returns)
         - [Example](#example)
       - [web3.version.node](#web3versionnode)
         - [Returns](#returns-1)
@@ -349,6 +349,8 @@ name, key)](#web3dbgetstring)
     * [putHex(name, key, value)](#web3dbputhex)
     * [getHex(name, key)](#web3dbgethex)
   * [shh](#web3shh)
+    * [addPrivateKey](#web3shhaddPrivateKey)
+    * [deleteKeyPair](#web3shhdeleteKeyPair)
     * [post(postObject)](#web3shhpost)
     * [newIdentity()](#web3shhnewidentity)
     * [hasIdentity(hexString)](#web3shhhaveidentity)
@@ -1784,6 +1786,26 @@ console.log(value); // "0x4f554b443"
  ```js
 var shh = web3.shh;
 ```
+
+
+***
+ #### web3.shh.addPrivateKey
+    web3.shh.addPrivateKey(privateKey[, callback])
+ Stores a key pair derived from a private key, and returns its ID.
+ ##### Parameters
+ 1. String - The private key as HEX bytes to import.
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+
+ ##### Returns
+Promise<string> - The Key ID on success and an error on failure.
+
+ ##### Example
+ ```js
+web3.shh.addPrivateKey('0x8bda3abeb454847b515fa9b404cede50b1cc63cfdeddd4999d074284b4c21e15')
+.then(console.log);
+```
+
+
  ***
  #### web3.shh.post
     web3.shh.post(object [, callback])
