@@ -5,7 +5,7 @@
     - [A note on big numbers in web3.js](#a-note-on-big-numbers-in-web3js)
   - [PWeb3 API Reference](#web3js-api-reference)
       - [web3.version.api](#web3versionapi)
-        - [Returns](#returns)f
+        - [Returns](#returns)
         - [Example](#example)
       - [web3.version.node](#web3versionnode)
         - [Returns](#returns-1)
