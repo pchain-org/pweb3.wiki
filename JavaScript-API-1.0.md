@@ -1954,7 +1954,6 @@ web3.shh.getPublicKey('3e22b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc6
 
 ```
 
-
 ***
  #### web3.shh.getSymKey
     web3.shh.getSymKey(id,[callback])
@@ -2013,8 +2012,6 @@ web3.shh.hasSymKey('f6dcf21ed6a17bd78d8c4c63195ab997b3b65ea683705501eae82d32667a
 > true
 ```
 
-
-
  ***
  #### web3.shh.post
     web3.shh.post(object [, callback])
@@ -2044,78 +2041,7 @@ var payload = 'hello whisper world!';
 };
  web3.shh.post(message);
 ```
- ***
- #### web3.shh.newIdentity
-     web3.shh.newIdentity([callback])
- Should be called to create new identity.
- ##### Parameters
- 1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
- ##### Returns
- `String` - A new identity HEX string.
- ##### Example
- ```js
-var identity = web3.shh.newIdentity();
-console.log(identity); // "0xc931d93e97ab07fe42d923478ba2465f283f440fd6cabea4dd7a2c807108f651b7135d1d6ca9007d5b68aa497e4619ac10aa3b27726e1863c1fd9b570d99bbaf"
-```
- ***
- #### web3.shh.hasIdentity
-     web3.shh.hasIdentity(identity, [callback])
- Should be called, if we want to check if user has given identity.
- ##### Parameters
- 1. `String` - The identity to check.
-2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
- ##### Returns
- `Boolean` - returns `true` if the identity exists, otherwise `false`.
- ##### Example
- ```js
-var identity = web3.shh.newIdentity();
-var result = web3.shh.hasIdentity(identity);
-console.log(result); // true
- var result2 = web3.shh.hasIdentity(identity + "0");
-console.log(result2); // false
-```
- ***
- #### web3.shh.newGroup
- ##### Example
-```js
-// TODO: not implemented yet
-```
- ***
- #### web3.shh.addToGroup
- ##### Example
-```js
-// TODO: not implemented yet
-```
- ***
- #### web3.shh.filter
- ```js
-var filter = web3.shh.filter(options)
- // watch for changes
-filter.watch(function(error, result){
-  if (!error)
-    console.log(result);
-});
-```
- Watch for incoming whisper messages.
- ##### Parameters
- 1. `Object` - The filter options:
-  * `topics`: `Array of Strings` - Filters messages by this topic(s). You can use the following combinations:
-    - `['topic1', 'topic2'] == 'topic1' && 'topic2'`
-    - `['topic1', ['topic2', 'topic3']] == 'topic1' && ('topic2' || 'topic3')`
-    - `[null, 'topic1', 'topic2'] == ANYTHING && 'topic1' && 'topic2'` -> `null` works as a wildcard
-  * `to`: Filter by identity of receiver of the message. If provided and the node has this identity, it will decrypt incoming encrypted messages.
-2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
- ##### Callback return
- `Object` - The incoming message:
-   - `from`: `String`, 60 Bytes - The sender of the message, if a sender was specified.
-  - `to`: `String`, 60 Bytes - The receiver of the message, if a receiver was specified.
-  - `expiry`: `Number` - Integer of the time in seconds when this message should expire (?).
-  - `ttl`: `Number` -  Integer of the time the message should float in the system in seconds (?).
-  - `sent`: `Number` -  Integer of the unix timestamp when the message was sent.
-  - `topics`: `Array of String` - Array of `String` topics the message contained.
-  - `payload`: `String` - The payload of the message.
-  - `workProved`: `Number` - Integer of the work this message required before it was send (?).
- ***
+
  #### web3.pi.sendIBANTransaction
  ```js
 var txHash = web3.pi.sendIBANTransaction('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8', 'XE81ETHXREGGAVOFYORK', 0x100);
