@@ -350,16 +350,28 @@ name, key)](#web3dbgetstring)
     * [getHex(name, key)](#web3dbgethex)
   * [shh](#web3shh)
     * [addPrivateKey](#web3shhaddPrivateKey)
+    * [addSymKey](#web3shhaddSymKey)
     * [deleteKeyPair](#web3shhdeleteKeyPair)
-    * [post(postObject)](#web3shhpost)
+    * [deleteSymKey](#web3shhdeleteSymKey)
+    * [generateSymKeyFromPassword](#web3shhgenerateSymKeyFromPassword)
+    * [getPrivateKey](#web3shhgetPrivateKey)
+    * [getPublicKey](#web3shhgetPublicKey)
+    * [getSymKey](#web3shhgetSymKey)
+    * [hasKeyPair](#web3shhhasKeyPair)
+    * [hasKeyPair](#web3shhhasKeyPair)
+    * [post](#web3shhpost)
+
     * [newIdentity()](#web3shhnewidentity)
     * [hasIdentity(hexString)](#web3shhhaveidentity)
     * [newGroup(_id, _who)](#web3shhnewgroup)
     * [addToGroup(_id, _who)](#web3shhaddtogroup)
+
     * [filter(object/string)](#web3shhfilter)
       * [watch(callback)](#web3shhfilter)
       * [stopWatching(callback)](#web3shhfilter)
       * [get(callback)](#web3shhfilter)
+
+
   * [chain](#web3chain)
     * [createChildChain(from,chainId,minValidators,minDepositAmount,startBlock,endBlock,gasPrice)](#web3chaincreatechildchain)
     * [joinChildChain(from,pubkey,chainId,depositAmount,signature,gasPrice)](#web3chainjoinchildchain)
@@ -1817,8 +1829,6 @@ const options = {
 const web3 = new Web3('http://localhost:8545', null, options);
 ```
 
-
-
 ***
  #### web3.shh.addPrivateKey
     web3.shh.addPrivateKey(privateKey,[callback])
@@ -1835,7 +1845,6 @@ Promise<string> - The Key ID on success and an error on failure.
 web3.shh.addPrivateKey('0x8bda3abeb454847b515fa9b404cede50b1cc63cfdeddd4999d074284b4c21e15')
 .then(console.log);
 ```
-
 
 ***
  #### web3.shh.addSymKey
@@ -1854,8 +1863,6 @@ web3.shh.addSymKey('0x5e11b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc68
 .then(console.log);
 ```
 
-
-
 ***
  #### web3.shh.deleteKeyPair
     web3.shh.deleteKeyPair(id,[callback])
@@ -1871,8 +1878,6 @@ web3.shh.deleteKeyPair('3e22b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc
 .then(console.log);
 ```
 
-
-
 ***
  #### web3.shh.deleteSymKey
     web3.shh.deleteSymKey(id,[callback])
@@ -1887,6 +1892,87 @@ Promise<boolean> - Returns true on success, error on failure.
  ```js
 web3.shh.deleteSymKey('3e22b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e610f')
 .then(console.log);
+```
+
+***
+ #### web3.shh.generateSymKeyFromPassword
+    web3.shh.generateSymKeyFromPassword(password,[callback])
+Generates the key from password, stores it, and returns its ID.
+
+ ##### Parameters
+ 1. String - A password to generate the sym key from.
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+
+ ##### Returns
+Promise<String|Error> - Returns the Key ID on success and an error on failure.
+
+ ##### Example
+ ```js
+web3.shh.generateSymKeyFromPassword('Never use this password - password!')
+.then(console.log);
+```
+
+
+***
+ #### web3.shh.getPrivateKey
+    web3.shh.getPrivateKey(id,[callback])
+Returns the private key for a key pair ID.
+
+ ##### Parameters
+ 1. String - The key pair ID, returned by the creation functions (shh.newKeyPair and shh.addPrivateKey).
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+
+ ##### Returns
+Promise<string> - Returns the private key on success and an error on failure.
+
+ ##### Example
+ ```js
+web3.shh.getPrivateKey('3e22b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e610f')
+.then(console.log);
+> "0x234234e22b9ffc2387e18636e0534534a3d0c56b0243567432453264c16e78a2adc"
+```
+
+
+***
+ #### web3.shh.getPublicKey
+    web3.shh.getPublicKey(id,[callback])
+Returns the public key for a key pair ID.
+
+ ##### Parameters
+ 1. String - The key pair ID, returned by the creation functions (shh.newKeyPair and shh.addPrivateKey).
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+
+ ##### Returns
+Promise<string> - Returns the Public key on success and an error on failure.
+
+ ##### Example
+ ```js
+
+web3.shh.getPublicKey('3e22b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e610f')
+.then(console.log);
+> "0x04d1574d4eab8f3dde4d2dc7ed2c4d699d77cbbdd09167b8fffa099652ce4df00c4c6e0263eafe05007a46fdf0c8d32b11aeabcd3abbc7b2bc2bb967368a68e9c6"
+
+```
+
+
+***
+ #### web3.shh.getSymKey
+    web3.shh.getSymKey(id,[callback])
+Returns the symmetric key associated with the given ID.
+
+ ##### Parameters
+ 1. String - The key pair ID, returned by the creation functions (shh.newKeyPair and shh.addPrivateKey).
+2. Function - (optional) Optional callback, returns an error object as first parameter and the result as second.
+
+ ##### Returns
+Promise<string> - Returns the raw symmetric key on success and an error on failure.
+
+ ##### Example
+ ```js
+web3.shh.getSymKey('af33b9ffc2387e18636e0a3d0c56b023264c16e78a2adcba1303cefc685e610f')
+.then(console.log);
+> "0xa82a520aff70f7a989098376e48ec128f25f767085e84d7fb995a9815eebff0a"
+
 ```
 
 
