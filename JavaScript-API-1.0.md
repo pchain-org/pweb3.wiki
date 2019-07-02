@@ -1779,13 +1779,44 @@ web3.db.putHex('testDB', 'key', '0x4f554b443'); // true
 var value = web3.db.getHex('testDB', 'key');
 console.log(value); // "0x4f554b443"
 ```
+
+
  ***
  ### web3.shh
- [Whisper  Overview](https://github.com/pchain/wiki/wiki/Whisper-Overview)
+ The web3-shh package allows you to interact with the whisper protocol for broadcasting. For more see Whisper Overview.
+
+ ```js
+import Web3 from 'web3';
+import {Shh} import 'web3-shh';
+
+// "Web3.givenProvider" will be set if in an Ethereum supported browser.
+const shh = new Shh(Web3.givenProvider || 'ws://some.local-or-remote.node:8546', null, options);
+
+
+// or using the web3 umbrella package
+const web3 = new Web3(Web3.givenProvider || 'ws://some.local-or-remote.node:8546', null, options;
+
+// -> web3.shh
+```
+
  ##### Example
  ```js
-var shh = web3.shh;
+import Web3 from 'web3';
+
+const options = {
+    defaultAccount: '0x0',
+    defaultBlock: 'latest',
+    defaultGas: 1,
+    defaultGasPrice: 0,
+    transactionBlockTimeout: 50,
+    transactionConfirmationBlocks: 24,
+    transactionPollingTimeout: 480,
+    transactionSigner: new CustomTransactionSigner()
+}
+
+const web3 = new Web3('http://localhost:8545', null, options);
 ```
+
 
 
 ***
